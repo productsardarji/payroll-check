@@ -6,7 +6,7 @@ Built by Gursahib Suri for Relay's open call (Prompt 1: a problem a small busine
 
 | | |
 |---|---|
-| **Live demo** | `https://productsardarji.github.io/payroll-check` |
+| **Live demo** | https://productsardarji.github.io/payroll-check |
 | **Run it yourself** | Download this repo and serve the folder (see [Run it locally](#25-run-it-locally)) |
 | **Role of interest** | Senior Technical Product Manager, Data & AI (R&D pod) |
 | **Status** | Working prototype on sample data. Anything marked **(proposed)** is design, not built. |
