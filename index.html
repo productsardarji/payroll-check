@@ -36,6 +36,8 @@ header.band{padding-bottom:0}
 input[type=range]{width:100%;accent-color:var(--or);height:32px}
 select{font:15px Geist,sans-serif;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 tr.hl td{font-weight:600}
+#score th{white-space:normal;vertical-align:bottom;min-width:96px}
+#score td:first-child{min-width:190px;white-space:normal}
 input[type=number]{font:16px Geist,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .tog{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)!important;min-height:36px;margin:4px 0!important;cursor:pointer}
 .tog input{width:20px;height:20px;accent-color:var(--or)}
@@ -684,7 +686,7 @@ const SCORE_LABEL={status_quo:'Today: balance minus next payroll',v1:'rules_v1 (
 let SCORE=null;
 const pct=(a,b,p)=>`${a} of ${b} (${p}%)`;
 function scoreTable(sc){
-  return `<table><thead><tr><th>Method</th><th class="n">Surprise overdrafts per 100 business-months</th><th class="n">Overdrafts warned 7+ days ahead</th><th class="n">Buffer dips warned 7+ days ahead</th><th class="n">Warnings that were wrong</th><th class="n">Runs blocked by data checks</th><th class="n">Low point within half the buffer</th></tr></thead><tbody>${sc.map(r=>`<tr${r.method==='v2'?' class="hl"':''}><td style="white-space:normal">${esc(SCORE_LABEL[r.method]||r.method)}</td><td class="n">${r.surprise_overdrafts_per_100_bm}</td><td class="n">${pct(r.overdrafts_caught,r.overdrafts,r.overdrafts_caught_pct)}</td><td class="n">${pct(r.dips_caught,r.dips,r.dips_caught_pct)}</td><td class="n">${pct(r.false_alarms,r.warnings,r.false_alarm_pct)}</td><td class="n">${r.blocked_pct}%</td><td class="n">${r.low_point_accuracy_pct==null?'n/a':r.low_point_accuracy_pct+'%'}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:6px 0 0">Lower is better in the first column. Higher is better in the warned and accuracy columns. Targets: METRICS.md.</p>`}
+  return `<table><thead><tr><th>Method</th><th class="n">Surprise overdrafts per 100 business-months</th><th class="n">Overdrafts warned 7+ days ahead</th><th class="n">Buffer dips warned 7+ days ahead</th><th class="n">Warnings that were wrong</th><th class="n">Runs blocked by data checks</th><th class="n">Low point within half the buffer</th></tr></thead><tbody>${sc.map(r=>`<tr${r.method==='v2'?' class="hl"':''}><td style="white-space:normal">${esc(SCORE_LABEL[r.method]||r.method)}</td><td class="n">${Number(r.surprise_overdrafts_per_100_bm).toFixed(1)}</td><td class="n">${pct(r.overdrafts_caught,r.overdrafts,r.overdrafts_caught_pct)}</td><td class="n">${pct(r.dips_caught,r.dips,r.dips_caught_pct)}</td><td class="n">${pct(r.false_alarms,r.warnings,r.false_alarm_pct)}</td><td class="n">${r.blocked_pct}%</td><td class="n">${r.low_point_accuracy_pct==null?'n/a':r.low_point_accuracy_pct+'%'}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:6px 0 0">Lower is better in the first column. Higher is better in the warned and accuracy columns. Targets: METRICS.md.</p>`}
 function causeTable(list,key){const by={};for(const r of list){(by[r.cause]=by[r.cause]||{v1:0,v2:0})[r.method]=r[key]}
   const rows=Object.entries(by).filter(([c,v])=>v.v1||v.v2).sort((a,b)=>b[1].v1-a[1].v1||b[1].v2-a[1].v2);
   return `<table><thead><tr><th>Cause</th><th class="n">rules_v1</th><th class="n">rules_v2</th></tr></thead><tbody>${rows.map(([c,v])=>`<tr><td style="white-space:normal">${esc(c)}</td><td class="n">${v.v1}</td><td class="n">${v.v2}</td></tr>`).join('')}</tbody></table>`}
@@ -749,7 +751,7 @@ const JOURNEYS={
         :`<div class="tile"><span class="lbl">What v1 saw</span><span>“${esc(pl[0])}” and “${esc(pl[1])}” looked like two different payees, each paid once. So no payroll shows up here, and the answer was “you’re covered”.</span></div>`;
       const out=L.events.filter(e=>e.d<=until&&(e.category==='Payroll'||e.category==='Rent')).map(e=>`<div class="tile"><span class="lbl">${e.category==='Payroll'?'Payroll':'Rent'} · ${nice(e.d)}</span><span>${money(e.amount)} goes out</span></div>`);
       const inv=L.invRows.filter(r=>r.due<=until).map(r=>`<div class="tile"><span class="lbl">Waiting on ${esc(r.customer)}</span><span>Owes you ${money(r.amount)}. Due ${nice(r.due)}, and usually pays about ${r.usual_late} days late.</span></div>`);
-      return phone(S.rules==='v1'&&L.finLow>=L.buffer?`<p class="note">Why it looks fine</p><h3>No payroll in the next 30 days</h3>${v2tile}${out.join('')}${inv.join('')}`:`<p class="note">Why it’s tight</p><h3>Money goes out before it comes in</h3>${out.join('')}${inv.join('')}${v2tile}`)}},
+      return phone(S.rules==='v1'&&L.finLow>=L.buffer?`<p class="note">Why it looks fine</p><h3>No payroll in the next 30 days</h3>${v2tile}${out.join('')}${inv.join('')}`:`<p class="note">Why it’s tight</p><h3>Money goes out before it comes in</h3>${out.join('')}${v2tile}${inv.join('')}`)}},
    {t:'What happens next',need:L=>!(L.afterRem>0&&L.moveAmt>0)||S.moveState!=='none'||S.declined,todo:'Decide on the $5,500 move first: Approve, or Not now.',say:'Reminders wait in an outbox until 10:00 AM, so Sam can cancel them until then. Moving money waits for his OK and can be moved back. Tax savings are never touched. Try the demo clock at the top to see the undo windows close.',
     view:L=>{if(!L.gate)return phone(paused(L));const names=L.overdue.map(r=>r.customer).join(' and ');
       const done=L.overdue.length?`<div class="tile"><span class="lbl">Done for you · payment reminders to ${esc(names)}</span>${remState(names,L.gate)}</div>`:'';
@@ -812,7 +814,7 @@ $('jStage').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;cons
   if(a==='go-owner-1')return setPersona('owner',1);
   if(a==='go-owner-3')return setPersona('owner',3);
   if(a==='go-owner-2'){JS.owner=2;return renderJourney()}
-  if(a==='try-v1'||a==='back-v2'){$('rules').value=a==='try-v1'?'v1':'v2';JS.owner=a==='try-v1'?1:2;return go()}
+  if(a==='try-v1'||a==='back-v2'){$('rules').value=a==='try-v1'?'v1':'v2';JS.owner=a==='try-v1'?1:2;scrollTo({top:0});return go()}
   if(a==='back'){JS[JP]=Math.max(0,JS[JP]-1);return renderJourney()}
   doAct(a);
   go()};
