@@ -15,7 +15,7 @@ Built by Gursahib Suri for Relay's open call (Prompt 1: a problem a small busine
 > - **Metrics:** a backtest replays the cash check every week on 80 sample businesses and grades it against what really happened. Main metric: overdrafts per 100 business-months. [METRICS.md](METRICS.md)
 > - **What v1 taught:** 45% of its warnings were wrong, and one cause explained most of it: bank descriptions with a new reference number every time ("GUSTO PAYROLL 482913").
 > - **The v2 change:** rules_v2 ignores those numbers. Wrong warnings fell from 44.6% to 20.8%, surprise overdrafts from 5.9 to 5.4 per 100 business-months, low-point accuracy from 29% to 52%. Good enough for shadow mode, not yet for owners. [ROADMAP.md](ROADMAP.md)
-> - **In the demo:** Under the hood has a rules switch (watch rules_v1 tell Sam he's fine) and a Scorecard that re-runs the backtest in your browser. Full list in [CHANGELOG.md](CHANGELOG.md).
+> - **In the demo:** in Sam's journey, step 3 shows how his payroll is now found, with a button to see what v1 would have told him ("you're covered", which was wrong). Under the hood has the same rules switch and a Scorecard that re-runs the backtest in your browser. Full list in [CHANGELOG.md](CHANGELOG.md).
 
 **How to read this:** sections 1 to 9 are the product: who it's for, how we'll know it works, and what changed after v1. Sections 10 to 21 are the platform design and evals. Sections 22 to 27 are background, how to run it, and its limits.
 
@@ -131,7 +131,7 @@ Each journey moves forward only when its step is really done. Later steps stay l
 | **Who** | Runs an 8-person plumbing company. Checks the Relay app on his phone before the first job. | Keeps the books for Northside and about 30 other businesses. | Handles bills and scheduling for Sam. |
 | **Wants** | To know, without digging, whether payroll will clear on Friday. | Clean books, so owners' tools give the right answers. | To get ahead of a cash gap without bothering Sam more than needed. |
 | **Pain today** | The balance looks fine on Monday; then payroll leaves before the big clients pay. | Messy bank imports quietly make every report wrong. | Sees the problem coming but has to chase Sam by text to move money. |
-| **Journey in the demo** | Morning nudge → one plain answer and the date that matters → why, in his terms → what happens next (done for you, needs you, off-limits) → "You're covered" | Brings in today's import (Sam's phone pauses) → fixes each flagged problem, checks re-run → books are clean and Sam's answer comes back on its own | Sees the same answer → prepares the $5,500 move ("Approve it myself" and "Use Tax savings" are greyed out, with the reason) → hands off to Sam |
+| **Journey in the demo** | Morning nudge → one plain answer and the date that matters → why, in his terms (including how v2 found his payroll, and what v1 would have said) → what happens next (done for you, needs you, off-limits) → "You're covered" | Brings in today's import (Sam's phone pauses) → fixes each flagged problem, checks re-run → books are clean and Sam's answer comes back on its own | Sees the same answer → prepares the $5,500 move ("Approve it myself" and "Use Tax savings" are greyed out, with the reason) → hands off to Sam |
 | **Done looks like** | He approves one thing in under a minute and stops worrying. | Every data check passes and Sam's answer is unlocked. | The fix is ready; Sam only has to tap Approve. |
 | **Can** | Approve or decline money moves, undo reminders, set his cushion | Fix the books | Prepare money moves, ask a supplier for more time |
 | **Can't** | Use the tax account (nobody can) | Take any money action | Approve money moves (unless Sam delegates, proposed), use tax money |
@@ -211,7 +211,7 @@ Full definitions, how each is measured, the sample data's assumptions and the pi
 | Buffer dips warned 7+ days ahead | 46.3% | 50.2% |
 | Misses caused by unrecognized payees | 42 | 1 |
 
-In the demo, Northside's payroll now arrives as "Gusto payroll 409280", with a new number every run. Switch **Forecast rules** to rules_v1 under the hood and the page tells Sam "Yes. You stay above your $8,000 buffer", because it never found his payroll.
+In the demo, Northside's payroll now arrives as "Gusto payroll 409280", with a new number every run. In Sam's journey, step 3 (Why) shows the two latest payroll lines and explains how v2 matches them. **See what v1 would have said** switches his phone to the old rules: the headline becomes "You're covered", with a banner saying why that's wrong and a button back to v2. The same switch is under the hood as **Forecast rules**.
 
 **Why this change first:** moving late payers' invoices later (the v3 trial) moves the main metric more, but on top of v1 it would have made a 45% wrong-warning rate worse. A warning nobody trusts doesn't prevent anything.
 

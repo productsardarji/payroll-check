@@ -15,7 +15,7 @@ All numbers come from the backtest on 80 sample businesses ([METRICS.md](METRICS
 **rules_v2: recognize a payee by its bank description with reference numbers removed.** Any word containing a digit is dropped before grouping: "GUSTO PAYROLL 482913" and "GUSTO PAYROLL 517204" both become "gusto payroll". If nothing is left (say, "7-Eleven"), the original description is kept.
 
 - In the backtest: `backtest/backtest.sql`, step 2. It's the only difference between rules_v1 and rules_v2, so the before and after isolate this one change.
-- In the demo: `index.html` uses the same expression (a test checks they match). Northside's payroll now arrives as "Gusto payroll 409280" with a new number each run, like a real feed. Under the hood, the **Forecast rules** switch flips between the two: with rules_v1 the page tells Sam "Yes. You stay above your $8,000 buffer", because it never found his payroll.
+- In the demo: `index.html` uses the same expression (a test checks they match). Northside's payroll now arrives as "Gusto payroll 409280" with a new number each run, like a real feed. In Sam's journey, step 3 shows his last two payroll lines and how v2 matches them, with a button to see what v1 would have told him ("You're covered", which was wrong). Under the hood, the **Forecast rules** switch does the same for the whole page.
 - In the decision record: `rules_version` now says which rules produced the answer.
 
 **Before and after** (same 80 businesses, same 2,080 checks):

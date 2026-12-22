@@ -12,7 +12,7 @@ Added after Relay's feedback asked for more depth on success metrics and on wher
 
 **The v2 change**
 - rules_v2 recognizes a payee by its bank description with reference numbers removed. Wrong warnings fell from 44.6% to 20.8%, surprise overdrafts from 5.9 to 5.4 per 100 business-months.
-- Demo: Northside's payroll now arrives with a new reference number each run. A **Forecast rules** switch under the hood compares rules_v1 and rules_v2. The decision record now carries `rules_version`.
+- Demo: Northside's payroll now arrives with a new reference number each run. Sam's journey shows how v2 finds it (step 3) and lets him see what v1 would have said, with a banner and a way back. A **Forecast rules** switch under the hood compares rules_v1 and rules_v2 for the whole page. The decision record now carries `rules_version`.
 - Two new in-page evals (13 in total): payroll is found despite reference numbers, and the decision record names the rules version.
 
 **Fixes**

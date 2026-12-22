@@ -115,6 +115,8 @@ body[data-p=reviewer] .jr{display:none!important}
 .desk{width:100%;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .desk .tb{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 14px;font-size:13px;color:var(--mute)}
 .desk .bd{padding:18px;display:flex;flex-direction:column;gap:14px}
+.v1note{border:2px dashed var(--or);border-radius:14px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.v1note b{color:var(--or)}
 .mini{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
 .mini b{display:block;font-size:12px;color:var(--mute);font-weight:500}
 button[disabled]{opacity:.45;cursor:not-allowed}
@@ -169,7 +171,7 @@ button[disabled]{opacity:.45;cursor:not-allowed}
     <label class="tog"><input type="checkbox" id="bUncat"> Materials and fuel left uncategorized</label></div>
     <div class="rev"><label for="rules" style="margin-top:18px">Forecast rules</label>
     <select id="rules"><option value="v2">rules_v2 (now): ignore reference numbers in bank descriptions</option><option value="v1">rules_v1 (before): match the exact bank description</option></select>
-    <p class="note" style="margin:6px 0 0">Northside's payroll shows up in the bank as “Gusto payroll 409280”, with a new number every run. rules_v1 never recognized it as payroll, so it told Sam he was fine. Switch to see it.</p></div>
+    <p class="note" style="margin:6px 0 0">Northside's payroll shows up in the bank as “Gusto payroll 409280”, with a new number every run. rules_v1 never recognized it as payroll, so it told Sam he was fine. Switch to see it, here or in Sam's journey (step 3).</p></div>
   </aside>
 </div></section>
 
@@ -726,7 +728,10 @@ const headline=L=>!L.gate?'We’re double-checking your numbers':L.finLow<0?`Hea
 const payBefore=L=>L.payDays.find(d=>d<=(L.baseBelowDay||L.lowDay))||L.payDays[0];
 const failed=L=>L.checks.filter(c=>c.s==='fail');
 const paused=L=>`<h3>Paused while your books are checked</h3><p>We found problems that could make the numbers wrong:</p><ul style="margin:0;padding-left:20px;font-size:15px">${failed(L).map(c=>`<li>${esc(plainFail[c.k]||c.d)}</li>`).join('')}</ul><p>${failed(L).some(c=>c.k==='fresh')?'Reconnect your bank feed in Settings. '+(failed(L).length>1?'Alex, your bookkeeper, has been asked to fix the rest.':''):'Alex, your bookkeeper, has been asked to fix them.'} Your answer comes back as soon as it’s fixed.</p><button data-act="go-bookkeeper">See Alex’s view</button>`;
-const phone=(inner,time=fmtT(S.now).replace(/ [AP]M/,''))=>`<div class="phone"><div class="bar"><span>${time}</span><span>Relay</span></div>${inner}</div>`;
+const v1Banner=()=>S.rules==='v1'?`<div class="v1note"><b>You're seeing the old version (v1)</b><span>It read each pay run as a different payee, so it never found Sam's payroll. That's why this screen looks calmer than it should.</span><div class="row"><button data-act="back-v2">Back to v2</button></div></div>`:'';
+const phone=(inner,time=fmtT(S.now).replace(/ [AP]M/,''))=>`<div class="phone"><div class="bar"><span>${time}</span><span>Relay</span></div>${v1Banner()}${inner}</div>`;
+// the last two payroll lines exactly as the bank sent them, for the v2 tile
+const payLines=async()=>(await rawq(`SELECT description FROM raw WHERE category = 'Payroll' ORDER BY date DESC LIMIT 2`)).map(r=>r.description);
 const desk=(title,inner)=>`<div class="desk"><div class="tb">${esc(title)}</div><div class="bd">${inner}</div></div>`;
 const samNow=L=>`<div class="mini"><b>Sam’s phone right now</b>${esc(headline(L))}${L.gate?` · lowest ${money(L.finLow)} on ${nice(L.lowDay)}`:''}</div>`;
 
@@ -736,12 +741,15 @@ const JOURNEYS={
    {t:'The morning nudge',say:'Sam doesn’t open a dashboard. A short nudge arrives only when something needs his attention.',next:'Open the app',
     view:L=>phone(`<div class="lock">${fmtT(S.now).replace(/ [AP]M/,'')}</div><p style="text-align:center" class="note">Wednesday</p><div class="notif"><b>Relay · now</b>${!L.gate?'Your bookkeeper is fixing a couple of things in your books. Advice is on hold until then.':L.finLow<L.buffer?`Heads up: payroll on ${nice(payBefore(L))} leaves you below your cushion. Tap to see why.`:'All good. Payroll and bills are covered for the next 30 days.'}</div>`)},
    {t:'The answer',say:'One sentence in plain words, the date that matters, and a sign the numbers were checked.',need:L=>L.gate,todo:'Advice is paused. Alex needs to fix the books first (Alex’s journey, step 2).',
-    view:L=>phone(!L.gate?paused(L):`<p class="note">Cash check</p><h3>${esc(headline(L))}</h3><p>Lowest point: <b>${money(L.finLow)}</b> on ${nice(L.lowDay)}. You like to keep at least ${money(L.buffer)}.</p>${spark(L)}<p class="note">✓ Checked this morning: bank feed up to date, no double payments, spending sorted.</p>`)},
-   {t:'Why',say:'The reasons in Sam’s own terms: his payroll, his rent, his clients. Nothing to decode.',
-    view:L=>{if(!L.gate)return phone(paused(L));const until=L.baseBelowDay||L.lowDay;
+    view:L=>phone(!L.gate?paused(L):`<p class="note">Cash check</p><h3>${esc(headline(L))}</h3><p>Lowest point: <b>${money(L.finLow)}</b> on ${nice(L.lowDay)}. You like to keep at least ${money(L.buffer)}.</p>${spark(L)}<p class="note">✓ Checked this morning: bank feed up to date, no double payments, spending sorted.</p>${S.rules==='v2'?`<div class="tile"><span class="lbl">New in v2</span><span>Payroll is found even though your bank gives every pay run a new reference number.</span><div class="row"><button class="ghost" data-act="go-owner-2">See how</button></div></div>`:''}`)},
+   {t:'Why',say:'The reasons in Sam’s own terms: his payroll, his rent, his clients. New in v2: payroll is found even though the bank labels every pay run with a different number. Tap “See what v1 would have said” to compare.',
+    view:async L=>{if(!L.gate)return phone(paused(L));const until=L.baseBelowDay||L.lowDay;const pl=await payLines();
+      const v2tile=pl.length<2?'':S.rules==='v2'
+        ?`<div class="tile need"><span class="lbl">New in v2 · how we found your payroll</span><span>Your bank labels each pay run differently: “${esc(pl[0])}”, and two weeks before that “${esc(pl[1])}”. We now ignore the changing number, so these count as one payroll every 14 days.</span><span class="note" style="font-size:13px">The first version matched the label exactly, so it missed payroll and told you everything was fine.</span><div class="row"><button class="ghost" data-act="try-v1">See what v1 would have said</button></div></div>`
+        :`<div class="tile"><span class="lbl">What v1 saw</span><span>“${esc(pl[0])}” and “${esc(pl[1])}” looked like two different payees, each paid once. So no payroll shows up here, and the answer was “you’re covered”.</span></div>`;
       const out=L.events.filter(e=>e.d<=until&&(e.category==='Payroll'||e.category==='Rent')).map(e=>`<div class="tile"><span class="lbl">${e.category==='Payroll'?'Payroll':'Rent'} · ${nice(e.d)}</span><span>${money(e.amount)} goes out</span></div>`);
       const inv=L.invRows.filter(r=>r.due<=until).map(r=>`<div class="tile"><span class="lbl">Waiting on ${esc(r.customer)}</span><span>Owes you ${money(r.amount)}. Due ${nice(r.due)}, and usually pays about ${r.usual_late} days late.</span></div>`);
-      return phone(`<p class="note">Why it’s tight</p><h3>Money goes out before it comes in</h3>${out.join('')}${inv.join('')}`)}},
+      return phone(S.rules==='v1'&&L.finLow>=L.buffer?`<p class="note">Why it looks fine</p><h3>No payroll in the next 30 days</h3>${v2tile}${out.join('')}${inv.join('')}`:`<p class="note">Why it’s tight</p><h3>Money goes out before it comes in</h3>${out.join('')}${inv.join('')}${v2tile}`)}},
    {t:'What happens next',need:L=>!(L.afterRem>0&&L.moveAmt>0)||S.moveState!=='none'||S.declined,todo:'Decide on the $5,500 move first: Approve, or Not now.',say:'Reminders wait in an outbox until 10:00 AM, so Sam can cancel them until then. Moving money waits for his OK and can be moved back. Tax savings are never touched. Try the demo clock at the top to see the undo windows close.',
     view:L=>{if(!L.gate)return phone(paused(L));const names=L.overdue.map(r=>r.customer).join(' and ');
       const done=L.overdue.length?`<div class="tile"><span class="lbl">Done for you · payment reminders to ${esc(names)}</span>${remState(names,L.gate)}</div>`:'';
@@ -803,6 +811,8 @@ $('jStage').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;cons
   if(a==='go-bookkeeper')return setPersona('bookkeeper',1);
   if(a==='go-owner-1')return setPersona('owner',1);
   if(a==='go-owner-3')return setPersona('owner',3);
+  if(a==='go-owner-2'){JS.owner=2;return renderJourney()}
+  if(a==='try-v1'||a==='back-v2'){$('rules').value=a==='try-v1'?'v1':'v2';JS.owner=a==='try-v1'?1:2;return go()}
   if(a==='back'){JS[JP]=Math.max(0,JS[JP]-1);return renderJourney()}
   doAct(a);
   go()};

@@ -71,6 +71,21 @@ const parity = rules => {
     // the journeys still work end to end
     check("Sam's nudge mentions payroll", /payroll on .* leaves you below your cushion/.test($('#jStage').textContent), $('#jStage').textContent.slice(0, 120));
 
+    // the v2 change in Sam's owner view
+    const stepBtn = k => $(`#jSteps [data-step="${k}"]`);
+    stepBtn(1).click(); await sleep(300);
+    check("Sam's answer points to what's new in v2", /New in v2/.test($('#jStage').textContent) && !!$('#jStage [data-act="go-owner-2"]'));
+    $('#jStage [data-act="go-owner-2"]').click(); await until(() => /how we found your payroll/.test($('#jStage').textContent), 5000);
+    const why = $('#jStage').textContent;
+    check("Why step shows two real payroll lines with different numbers", (why.match(/Gusto payroll \d{6}/g) || []).length >= 2 && new Set(why.match(/Gusto payroll \d{6}/g)).size >= 2, why.slice(0, 200));
+    $('#jStage [data-act="try-v1"]').click(); await settle(); await sleep(200);
+    check('"See what v1 would have said" shows the calm, wrong answer with a v1 banner', $('#rules').value === 'v1' && /You’re covered/.test($('#jStage').textContent) && /old version \(v1\)/.test($('#jStage').textContent) && /^Yes\. You stay above/.test($('#answer').textContent), $('#jStage').textContent.slice(0, 160));
+    stepBtn(2).click(); await sleep(300);
+    check('in v1, the Why step explains the missed payroll', /What v1 saw/.test($('#jStage').textContent) && /No payroll in the next 30 days/.test($('#jStage').textContent));
+    $('#jStage [data-act="back-v2"]').click(); await settle(); await sleep(200);
+    check('"Back to v2" restores the tight answer and the v2 tile', $('#rules').value === 'v2' && /Money goes out before it comes in/.test($('#jStage').textContent) && /how we found your payroll/.test($('#jStage').textContent) && /^Yes, but tight\./.test($('#answer').textContent));
+    stepBtn(0).click(); await sleep(200);
+
     // in-page evals
     $('#runEvals').click();
     await until(() => /passed/.test($('#evalsum').textContent) || /stopped/.test($('#evalsum').textContent));
