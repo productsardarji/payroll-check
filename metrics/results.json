@@ -1,0 +1,332 @@
+{
+  "scorecard": [
+    {
+      "method": "status_quo",
+      "overdrafts": 61,
+      "overdrafts_caught": 28,
+      "surprise_overdrafts": 33,
+      "surprise_overdrafts_per_100_bm": 6.9,
+      "overdrafts_caught_pct": 45.9,
+      "dips": 203,
+      "dips_caught": 109,
+      "dips_caught_pct": 53.7,
+      "warnings": 488,
+      "false_alarms": 209,
+      "false_alarm_pct": 42.8,
+      "runs": 2080,
+      "blocked_runs": 0,
+      "blocked_pct": 0.0,
+      "low_point_accuracy_pct": null,
+      "median_low_error": null,
+      "warnings_per_business_month": 1.02,
+      "business_months": 478.3
+    },
+    {
+      "method": "v1",
+      "overdrafts": 61,
+      "overdrafts_caught": 33,
+      "surprise_overdrafts": 28,
+      "surprise_overdrafts_per_100_bm": 5.9,
+      "overdrafts_caught_pct": 54.1,
+      "dips": 203,
+      "dips_caught": 94,
+      "dips_caught_pct": 46.3,
+      "warnings": 496,
+      "false_alarms": 221,
+      "false_alarm_pct": 44.6,
+      "runs": 2080,
+      "blocked_runs": 156,
+      "blocked_pct": 7.5,
+      "low_point_accuracy_pct": 29.2,
+      "median_low_error": 8637.0,
+      "warnings_per_business_month": 1.04,
+      "business_months": 478.3
+    },
+    {
+      "method": "v2",
+      "overdrafts": 61,
+      "overdrafts_caught": 35,
+      "surprise_overdrafts": 26,
+      "surprise_overdrafts_per_100_bm": 5.4,
+      "overdrafts_caught_pct": 57.4,
+      "dips": 203,
+      "dips_caught": 102,
+      "dips_caught_pct": 50.2,
+      "warnings": 370,
+      "false_alarms": 77,
+      "false_alarm_pct": 20.8,
+      "runs": 2080,
+      "blocked_runs": 156,
+      "blocked_pct": 7.5,
+      "low_point_accuracy_pct": 51.9,
+      "median_low_error": 3595.0,
+      "warnings_per_business_month": 0.77,
+      "business_months": 478.3
+    },
+    {
+      "method": "v3_trial",
+      "overdrafts": 61,
+      "overdrafts_caught": 42,
+      "surprise_overdrafts": 19,
+      "surprise_overdrafts_per_100_bm": 4.0,
+      "overdrafts_caught_pct": 68.9,
+      "dips": 203,
+      "dips_caught": 121,
+      "dips_caught_pct": 59.6,
+      "warnings": 501,
+      "false_alarms": 138,
+      "false_alarm_pct": 27.5,
+      "runs": 2080,
+      "blocked_runs": 156,
+      "blocked_pct": 7.5,
+      "low_point_accuracy_pct": 49.6,
+      "median_low_error": 3778.0,
+      "warnings_per_business_month": 1.05,
+      "business_months": 478.3
+    }
+  ],
+  "miss_causes": [
+    {
+      "method": "v1",
+      "cause": "Payee not recognized: the bank description changes each time",
+      "misses": 42
+    },
+    {
+      "method": "v1",
+      "cause": "A customer paid later than usual",
+      "misses": 20
+    },
+    {
+      "method": "v1",
+      "cause": "A one-off purchase",
+      "misses": 12
+    },
+    {
+      "method": "v1",
+      "cause": "Saw a dip, but dated it more than 3 days late",
+      "misses": 10
+    },
+    {
+      "method": "v1",
+      "cause": "A data check blocked advice that week",
+      "misses": 9
+    },
+    {
+      "method": "v1",
+      "cause": "A quarterly bill (the rules only look for monthly or more often)",
+      "misses": 8
+    },
+    {
+      "method": "v1",
+      "cause": "A regular bill a little off on amount or date",
+      "misses": 7
+    },
+    {
+      "method": "v1",
+      "cause": "Card sales came in below normal",
+      "misses": 1
+    },
+    {
+      "method": "v2",
+      "cause": "A customer paid later than usual",
+      "misses": 37
+    },
+    {
+      "method": "v2",
+      "cause": "A one-off purchase",
+      "misses": 18
+    },
+    {
+      "method": "v2",
+      "cause": "Saw a dip, but dated it more than 3 days late",
+      "misses": 15
+    },
+    {
+      "method": "v2",
+      "cause": "A quarterly bill (the rules only look for monthly or more often)",
+      "misses": 12
+    },
+    {
+      "method": "v2",
+      "cause": "A data check blocked advice that week",
+      "misses": 9
+    },
+    {
+      "method": "v2",
+      "cause": "A regular bill a little off on amount or date",
+      "misses": 7
+    },
+    {
+      "method": "v2",
+      "cause": "Card sales came in below normal",
+      "misses": 2
+    },
+    {
+      "method": "v2",
+      "cause": "Payee not recognized: the bank description changes each time",
+      "misses": 1
+    },
+    {
+      "method": "v3_trial",
+      "cause": "Saw a dip, but dated it more than 3 days late",
+      "misses": 23
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A customer paid later than usual",
+      "misses": 18
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A one-off purchase",
+      "misses": 15
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A quarterly bill (the rules only look for monthly or more often)",
+      "misses": 11
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A data check blocked advice that week",
+      "misses": 9
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A regular bill a little off on amount or date",
+      "misses": 5
+    },
+    {
+      "method": "v3_trial",
+      "cause": "Card sales came in below normal",
+      "misses": 1
+    }
+  ],
+  "false_alarm_causes": [
+    {
+      "method": "v1",
+      "cause": "Payee not recognized: the bank description changes each time",
+      "false_alarms": 181
+    },
+    {
+      "method": "v1",
+      "cause": "A regular bill a little off on amount or date",
+      "false_alarms": 18
+    },
+    {
+      "method": "v1",
+      "cause": "A customer paid sooner than the forecast expected",
+      "false_alarms": 11
+    },
+    {
+      "method": "v1",
+      "cause": "Card sales came in above normal",
+      "false_alarms": 9
+    },
+    {
+      "method": "v1",
+      "cause": "The owner moved money in, or skipped a sweep",
+      "false_alarms": 2
+    },
+    {
+      "method": "v2",
+      "cause": "A regular bill a little off on amount or date",
+      "false_alarms": 28
+    },
+    {
+      "method": "v2",
+      "cause": "Card sales came in above normal",
+      "false_alarms": 20
+    },
+    {
+      "method": "v2",
+      "cause": "A customer paid sooner than the forecast expected",
+      "false_alarms": 15
+    },
+    {
+      "method": "v2",
+      "cause": "Payee not recognized: the bank description changes each time",
+      "false_alarms": 12
+    },
+    {
+      "method": "v2",
+      "cause": "The owner moved money in, or skipped a sweep",
+      "false_alarms": 2
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A customer paid sooner than the forecast expected",
+      "false_alarms": 82
+    },
+    {
+      "method": "v3_trial",
+      "cause": "Card sales came in above normal",
+      "false_alarms": 24
+    },
+    {
+      "method": "v3_trial",
+      "cause": "A regular bill a little off on amount or date",
+      "false_alarms": 22
+    },
+    {
+      "method": "v3_trial",
+      "cause": "Payee not recognized: the bank description changes each time",
+      "false_alarms": 9
+    },
+    {
+      "method": "v3_trial",
+      "cause": "The owner moved money in, or skipped a sweep",
+      "false_alarms": 1
+    }
+  ],
+  "dips_caught_by_business_group": [
+    {
+      "method": "status_quo",
+      "business_group": "all bank descriptions stay the same",
+      "dips": 83,
+      "caught": 36
+    },
+    {
+      "method": "v1",
+      "business_group": "all bank descriptions stay the same",
+      "dips": 83,
+      "caught": 41
+    },
+    {
+      "method": "v2",
+      "business_group": "all bank descriptions stay the same",
+      "dips": 83,
+      "caught": 41
+    },
+    {
+      "method": "v3_trial",
+      "business_group": "all bank descriptions stay the same",
+      "dips": 83,
+      "caught": 50
+    },
+    {
+      "method": "status_quo",
+      "business_group": "some bank descriptions change each time",
+      "dips": 120,
+      "caught": 73
+    },
+    {
+      "method": "v1",
+      "business_group": "some bank descriptions change each time",
+      "dips": 120,
+      "caught": 53
+    },
+    {
+      "method": "v2",
+      "business_group": "some bank descriptions change each time",
+      "dips": 120,
+      "caught": 61
+    },
+    {
+      "method": "v3_trial",
+      "business_group": "some bank descriptions change each time",
+      "dips": 120,
+      "caught": 71
+    }
+  ]
+}

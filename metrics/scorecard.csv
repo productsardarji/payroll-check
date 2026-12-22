@@ -1,0 +1,5 @@
+method,overdrafts,overdrafts_caught,surprise_overdrafts,surprise_overdrafts_per_100_bm,overdrafts_caught_pct,dips,dips_caught,dips_caught_pct,warnings,false_alarms,false_alarm_pct,runs,blocked_runs,blocked_pct,low_point_accuracy_pct,median_low_error,warnings_per_business_month,business_months
+status_quo,61,28,33,6.9,45.9,203,109,53.7,488,209,42.8,2080,0,0.0,,,1.02,478.3
+v1,61,33,28,5.9,54.1,203,94,46.3,496,221,44.6,2080,156,7.5,29.2,8637.0,1.04,478.3
+v2,61,35,26,5.4,57.4,203,102,50.2,370,77,20.8,2080,156,7.5,51.9,3595.0,0.77,478.3
+v3_trial,61,42,19,4.0,68.9,203,121,59.6,501,138,27.5,2080,156,7.5,49.6,3778.0,1.05,478.3

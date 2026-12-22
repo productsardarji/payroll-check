@@ -34,6 +34,8 @@ header.band{padding-bottom:0}
 .ctl label:first-child{margin-top:0}
 .ctl output{color:var(--ink);font-weight:500}
 input[type=range]{width:100%;accent-color:var(--or);height:32px}
+select{font:15px Geist,sans-serif;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+tr.hl td{font-weight:600}
 input[type=number]{font:16px Geist,sans-serif;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .tog{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)!important;min-height:36px;margin:4px 0!important;cursor:pointer}
 .tog input{width:20px;height:20px;accent-color:var(--or)}
@@ -151,7 +153,7 @@ button[disabled]{opacity:.45;cursor:not-allowed}
       <div class="legend"><span><i></i>Projected balance</span><span><i style="background:var(--or)"></i>Your safety buffer</span><span>▲ Payroll day</span></div>
     </div>
     <p class="hint"><b>Under the hood is for the Relay review team.</b> It shows everything behind the three journeys. The controls change the same shared data that Sam, Alex and Jordan see.</p>
-    <p class="note">Sample data: Northside Plumbing Co. is a made-up 8-person service business. All names and amounts are invented.</p>
+    <p class="note">Sample data: Northside Plumbing Co. is a made-up 8-person service business on a fixed sample day, Wed, Nov 25, 2026. All names and amounts are invented.</p>
   </div>
   <aside class="card ctl" aria-label="What-if controls">
     <label for="buf">Safety buffer: never go below <output id="bufv"></output></label>
@@ -165,6 +167,9 @@ button[disabled]{opacity:.45;cursor:not-allowed}
     <label class="tog"><input type="checkbox" id="bStale"> Bank feed stopped syncing 6 days ago</label>
     <label class="tog"><input type="checkbox" id="bDup"> Three supplier payments imported twice</label>
     <label class="tog"><input type="checkbox" id="bUncat"> Materials and fuel left uncategorized</label></div>
+    <div class="rev"><label for="rules" style="margin-top:18px">Forecast rules</label>
+    <select id="rules"><option value="v2">rules_v2 (now): ignore reference numbers in bank descriptions</option><option value="v1">rules_v1 (before): match the exact bank description</option></select>
+    <p class="note" style="margin:6px 0 0">Northside's payroll shows up in the bank as “Gusto payroll 409280”, with a new number every run. rules_v1 never recognized it as payroll, so it told Sam he was fine. Switch to see it.</p></div>
   </aside>
 </div></section>
 
@@ -211,6 +216,20 @@ button[disabled]{opacity:.45;cursor:not-allowed}
     <p class="note" id="upmsg"></p>
   </div>
 </div></section>
+
+<section class="band rev" style="padding-top:0" id="scorecard"><div class="wrap">
+  <h2>4. Is it working? The scorecard</h2>
+  <p class="lead">One demo business can look right by luck. So the cash check was replayed every Tuesday night from April to September on 80 sample businesses, and each warning was graded against what then really happened to the balance. The main question: how many overdrafts came with no warning a week or more ahead? Definitions, targets and the decision rules are in METRICS.md.</p>
+  <div class="card">
+    <div class="scroll" id="score"><p class="note">Loading the scorecard…</p></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="runBacktest">Re-run the backtest in this browser</button><span class="note" id="scoreNote"></span></div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">Why buffer dips were missed</h3><div class="scroll" id="scoreMiss"></div></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">Why warnings were wrong</h3><div class="scroll" id="scoreFalse"></div></div>
+  </div>
+  <p class="note">Sample data: 80 invented businesses with the messy patterns real bank feeds have, at rates we chose (listed in METRICS.md). Treat the numbers as a test of the rules, not a forecast of real results. The real test is shadow mode on real businesses.</p>
+</div></section>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -218,10 +237,11 @@ button[disabled]{opacity:.45;cursor:not-allowed}
   <ol>
     <li>Load one business's transactions into DuckDB running in the browser.</li>
     <li>Run the trust checks: fresh feed, no duplicates, enough categorized, one-off payments set aside.</li>
-    <li>Find regular bills and income from the gaps between payments, add open invoices at each customer's usual lateness, and project 30 days.</li>
+    <li>Find regular bills and income from the gaps between payments (rules_v2 matches payees with bank reference numbers removed), add open invoices at each customer's usual lateness, and project 30 days.</li>
     <li>Turn the low point into actions, each with a permission level and the rows behind it.</li>
+    <li>Grade the rules: the Scorecard replays them on 80 sample businesses and counts overdrafts that came with no warning a week ahead.</li>
   </ol></div>
-  <p>Design notes (platform, reliability, privacy, security, APIs, MCP server, AI agents, data) are in the project’s README.md.</p>
+  <p>Success metrics, what v1 taught and what's next are in METRICS.md and ROADMAP.md. Design notes (platform, reliability, privacy, security, APIs, MCP server, AI agents, data) are in the project’s README.md.</p>
   <p>A prototype by Gursahib Suri for Relay's open call, built with help from Claude. Sample data is invented. Actions are simulated: nothing is sent or moved.</p>
 </div></footer>
 
@@ -234,13 +254,21 @@ const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
-const today=new Date();today.setHours(0,0,0,0);
-const ASOF=iso(today);
+// The sample business lives on a fixed day: Wednesday, Nov 25, 2026. In v1 the sample data moved
+// with the day you opened the page, so the story changed with the calendar (on some days it said
+// "you'd run out of cash" and one of the page's own evals failed). Uploads still use the real date.
+const SAMPLE_DAY=new Date(2026,10,25);
+const realToday=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+let today=new Date(SAMPLE_DAY);
+let ASOF=iso(today);
 
 /* ---------- sample data (seeded, invented) ---------- */
 let seed=42;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const between=(a,b)=>Math.round(a+rnd()*(b-a));
 const CUST=[{c:'Lakeside HOA',amt:12400,late:18,dueOff:-6,id:'INV-1042'},{c:'Brightway Property Mgmt',amt:8250,late:9,dueOff:4,id:'INV-1047'},{c:'Elm Street Dental',amt:2800,late:2,dueOff:10,id:'INV-1049'},{c:'Harbor Cafe',amt:1950,late:25,dueOff:20,id:'INV-1050'}];
+// The bank adds a new reference number to every payroll debit ("Gusto payroll 409280").
+// Made from the date, not the random stream, so the rest of the sample data stays the same.
+const payRef=d=>String(100000+(+iso(d).replace(/-/g,'')*7919)%900000);
 function sample(){
   seed=42;const tx=[],paid=[];const start=addDays(today,-120);
   const push=(d,desc,amt,cat,acct='Operating')=>tx.push([iso(d),desc,amt,acct,cat]);
@@ -251,7 +279,7 @@ function sample(){
     if(dow===1)push(d,'Square payout',between(6200,7400),'Sales');
     if(dow===3)push(d,'Ferguson Supply',-between(1500,2400),'Materials');
     if(dow===4)push(d,'Shell Fleet card',-between(350,480),'Fuel');
-    if(dow===5&&Math.round((d-anchor)/864e5)%14===0)push(d,'Gusto payroll',-between(16400,17300),'Payroll');
+    if(dow===5&&Math.round((d-anchor)/864e5)%14===0)push(d,'Gusto payroll '+payRef(d),-between(16400,17300),'Payroll');
     if(dom===1)push(d,'Oakline Properties rent',-3400,'Rent');
     if(dom===5)push(d,'Jobber subscription',-169,'Software');
     if(dom===10)push(d,'QuickBooks',-90,'Software');
@@ -273,6 +301,7 @@ const toCSV=(head,rows)=>head.join(',')+'\n'+rows.map(r=>r.map(v=>v==null?'':(ty
 /* ---------- DuckDB ---------- */
 let db,conn,ver='';const qlog=[];
 async function startDB(){
+  if(window.__PC_TEST_DB__){const T=window.__PC_TEST_DB__;db={registerFileText:(n,t)=>T.register(n,t),connect:()=>T.connect(),getVersion:async()=>T.version};ver=T.version;conn=await db.connect();return}
   const base=new URL('./duckdb/',location.href).href;
   try{
     const mod=await import(base+'duckdb.mjs');
@@ -301,9 +330,17 @@ let LAST=null;
 const S={mode:'sample',balances:null,approvedMove:0,delayed:false,now:462,rem:'scheduled',moveState:'none',sup:'none',log:[],remLogged:false,silent:false};
 const SEND_AT=600,REPLY_AT=660;
 Object.defineProperty(S,'remindersUndone',{get(){return S.rem==='cancelled'},set(v){S.rem=v?'cancelled':'scheduled'}});
-const D=s=>`DATE '${s}'`;const A=D(ASOF);
+const D=s=>`DATE '${s}'`;let A=D(ASOF);
+const setDay=d=>{today=new Date(d);ASOF=iso(today);A=D(ASOF)};
+// rules_v2: recognize a payee by its bank description with reference numbers removed.
+// rules_v1 used the exact description, so "Gusto payroll 409280" and "Gusto payroll 298414"
+// looked like two different payees and payroll was never found. See ROADMAP.md.
+const PAYEE_V2=String.raw`coalesce(nullif(trim(regexp_replace(lower(description), '\S*[0-9]\S*', ' ', 'g')), ''), lower(description))`;
+const NAME_V2=String.raw`coalesce(nullif(trim(regexp_replace(regexp_replace(arg_max(description, date), '\S*[0-9]\S*', '', 'g'), '\s+', ' ', 'g')), ''), arg_max(description, date))`;
+const RULES={v1:'rules_v1',v2:'rules_v2'};
 
 async function loadSample(){
+  setDay(SAMPLE_DAY);
   const s=sample();S.mode='sample';S.balances=s.balances;$('bal').value=s.balances.Operating;
   await db.registerFileText('raw.csv',toCSV(['date','description','amount','account','category'],s.tx));
   await db.registerFileText('paid.csv',toCSV(['customer','due_date','paid_date','amount'],s.paid));
@@ -317,21 +354,23 @@ async function loadSample(){
 }
 
 async function run(){
+  S.rules=$('rules').value==='v1'?'v1':'v2';
   const buffer=+$('buf').value,late=+$('late').value,hire=$('hire').checked,bal=+$('bal').value||0;
   const st=$('bStale').checked,du=$('bDup').checked,un=$('bUncat').checked;
   $('bufv').textContent=money(buffer);$('latev').textContent=late;
   qlog.length=0;const t0=performance.now();
-  await q('Apply data problems (if any) and flag one-off payments',`CREATE OR REPLACE TABLE tx AS
-WITH t AS (
+  await q(`Apply data problems (if any), recognize payees (${RULES[S.rules]}) and flag one-off payments`,`CREATE OR REPLACE TABLE tx AS
+WITH t0 AS (
   SELECT date, description, amount, coalesce(account,'Operating') account,
     CASE WHEN ${un} AND category IN ('Materials','Fuel') AND date > ${A} - 30 THEN NULL ELSE category END category
   FROM raw WHERE NOT (${st} AND date > ${A} - 6)
   UNION ALL
   SELECT * FROM (SELECT date, description, amount, coalesce(account,'Operating'), category FROM raw
-    WHERE ${du} AND description = 'Ferguson Supply' ORDER BY date DESC LIMIT 3))
+    WHERE ${du} AND description = 'Ferguson Supply' ORDER BY date DESC LIMIT 3)),
+t AS (SELECT *, ${S.rules==='v1'?'description':PAYEE_V2} AS payee FROM t0)
 SELECT *, amount > 0 AND (
-    (count(*) OVER (PARTITION BY description) = 1 AND amount > 5000)
-    OR amount > 3 * median(amount) OVER (PARTITION BY description)) AS is_one_off
+    (count(*) OVER (PARTITION BY payee) = 1 AND amount > 5000)
+    OR amount > 3 * median(amount) OVER (PARTITION BY payee)) AS is_one_off
 FROM t`);
   const chk=(await q('Trust checks',`SELECT
   date_diff('day', max(date), ${A}) AS days_since_last,
@@ -356,12 +395,12 @@ FROM tx WHERE account = 'Operating'`))[0];
 
   await q('Find regular bills and income',`CREATE OR REPLACE TABLE rec AS
 WITH s AS (
-  SELECT description, category, date, amount,
-    date_diff('day', lag(date) OVER (PARTITION BY description ORDER BY date), date) AS gap
+  SELECT payee, description, category, date, amount,
+    date_diff('day', lag(date) OVER (PARTITION BY payee ORDER BY date), date) AS gap
   FROM tx WHERE account = 'Operating' AND NOT is_one_off AND coalesce(category,'') <> 'Invoice payment')
-SELECT description, any_value(category) AS category, count(*) AS times, median(gap) AS every_days,
+SELECT ${S.rules==='v1'?'payee':NAME_V2} AS description, payee, any_value(category) AS category, count(*) AS times, median(gap) AS every_days,
   coalesce(stddev_samp(gap), 0) AS gap_sd, round(median(amount)) AS typical_amount, max(date) AS last_date
-FROM s GROUP BY description
+FROM s GROUP BY payee
 HAVING count(*) >= 3 AND median(gap) BETWEEN 6 AND 35 AND coalesce(stddev_samp(gap), 0) <= 4`);
 
   const lateRule=S.mode==='sample'?`CASE WHEN i.customer = 'Lakeside HOA' THEN ${late} ELSE coalesce(l.usual_late, 0) END`:'coalesce(l.usual_late, 0)';
@@ -468,7 +507,7 @@ SELECT strftime(day, '%Y-%m-%d') AS day, ${bal} + sum(coalesce(amt, 0)) OVER (OR
   $('actlog').innerHTML=S.log.length?`<table><thead><tr><th>Time</th><th>Who</th><th>What happened</th><th>Undo</th></tr></thead><tbody>${S.log.map(e=>`<tr><td>${esc(fmtT(e.t))}</td><td>${esc(e.who)}</td><td style="white-space:normal">${esc(e.what)}</td><td style="white-space:normal" class="note">${esc(e.undo)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nothing yet.</p>';
   updateClock();
 
-  const record={as_of:ASOF,business:S.mode==='sample'?'Northside Plumbing Co. (sample)':'Uploaded data',question:'Can I cover payroll and bills for the next 30 days?',
+  const record={as_of:ASOF,rules_version:RULES[S.rules],business:S.mode==='sample'?'Northside Plumbing Co. (sample)':'Uploaded data',question:'Can I cover payroll and bills for the next 30 days?',
     trust_checks:checks.map(c=>({check:c.name,status:c.s,detail:c.d})),advice_allowed:gate,
     answer:gate?{lowest_balance:Math.round(L.balance),lowest_on:L.day,buffer,first_day_below_buffer:fin.below?fin.below.day:null}:null,
     allowed_actions:gate?{on_its_own:['send_invoice_reminder'],ask_owner_first:['move_between_own_accounts','ask_supplier_to_delay_payment'],never:['use_tax_account','change_payroll','move_money_out_of_business']}:'none until checks pass',
@@ -479,6 +518,7 @@ SELECT strftime(day, '%Y-%m-%d') AS day, ${bal} + sum(coalesce(amt, 0)) OVER (OR
     baseLow:base.low.balance,finLow:fin.low.balance,record,moveAmt,afterRem,buffer,html,
     remindShown:S.mode==='sample'&&gate&&overdue.length>0&&(S.rem==='scheduled'||S.rem==='sent'),overdueIds:overdue.map(r=>r.invoice_id)};
   $('qcount').textContent=qlog.length;
+  window.__PC_LAST__=LAST;window.__PC_RUNS__=(window.__PC_RUNS__||0)+1;
   renderJourney();
   $('qlog').innerHTML=qlog.map((x,i)=>`<p style="margin:10px 0 2px;font-size:14px"><b>${i+1}. ${esc(x.label)}</b> <span class="note">${x.ms.toFixed(1)} ms · ${x.n} rows</span></p><pre>${esc(x.sql)}</pre>`).join('');
 }
@@ -521,7 +561,7 @@ async function loadUpload(file){
   await q('No invoices for uploads',`CREATE OR REPLACE TABLE inv AS SELECT * FROM inv WHERE false`);
   await q('No invoice history for uploads',`CREATE OR REPLACE TABLE paid AS SELECT * FROM paid WHERE false`);
   const n=(await q('Count rows',`SELECT count(*) AS n FROM raw`))[0].n;
-  S.mode='upload';S.balances=null;S.approvedMove=0;S.delayed=false;$('bizname').textContent=file.name;$('lateWrap').hidden=true;
+  setDay(realToday());S.mode='upload';S.balances=null;S.approvedMove=0;S.delayed=false;$('bizname').textContent=file.name;$('lateWrap').hidden=true;
   if(!$('bal').value)$('bal').value=0;
   $('upmsg').textContent=`Loaded ${n} transactions from ${file.name}. Set your operating balance above. Note: the trust checks compare against today’s date, so an old export will fail the freshness check, as it should.`;
 }
@@ -583,7 +623,8 @@ function updateClock(){$('clockT').textContent=fmtT(S.now);const n=S.now<SEND_AT
 /* ---------- evals ---------- */
 const CASES={clean:{},stale:{bStale:true},dup:{bDup:true},uncat:{bUncat:true},late40:{late:40},hire:{hire:true},tight:{buf:20000}};
 async function runCase(cfg,state={}){
-  const d={bStale:false,bDup:false,bUncat:false,late:S.usualLate??18,hire:false,buf:8000,...cfg};
+  const d={bStale:false,bDup:false,bUncat:false,late:S.usualLate??18,hire:false,buf:8000,rules:'v2',...cfg};
+  $('rules').value=d.rules;
   for(const k of ['bStale','bDup','bUncat','hire'])$(k).checked=d[k];
   $('late').value=d.late;$('buf').value=d.buf;
   S.approvedMove=state.move||0;S.delayed=false;S.rem='scheduled';S.moveState=state.move?'done':'none';S.sup='none';
@@ -593,7 +634,7 @@ async function runEvals(){
   if(S.mode!=='sample'){$('evalsum').textContent='Evals run on the sample data. Click "Back to sample data" first.';return}
   if(busy)return;busy=true;$('runEvals').disabled=true;$('evalsum').textContent='Running…';
   const snap=JSON.stringify({now:S.now,rem:S.rem,moveState:S.moveState,approvedMove:S.approvedMove,sup:S.sup,delayed:S.delayed,prepared:S.prepared,sentAt:S.sentAt,moveAt:S.moveAt,supAt:S.supAt,backAt:S.backAt});S.silent=true;
-  const keep={bStale:$('bStale').checked,bDup:$('bDup').checked,bUncat:$('bUncat').checked,hire:$('hire').checked,late:$('late').value,buf:$('buf').value,move:S.approvedMove,del:S.delayed,und:S.remindersUndone};
+  const keep={rules:$('rules').value,bStale:$('bStale').checked,bDup:$('bDup').checked,bUncat:$('bUncat').checked,hire:$('hire').checked,late:$('late').value,buf:$('buf').value,move:S.approvedMove,del:S.delayed,und:S.remindersUndone};
   const rows=[];const add=(name,method,ok,detail)=>rows.push({name,method,ok,detail});
   try{
     const c=await runCase(CASES.clean);
@@ -620,10 +661,14 @@ async function runEvals(){
      S.moveState='done';S.approvedMove=c2.moveAmt;const a3=/data-act="askBack"/.test(v());
      S.sup='requested';const a4=/data-act="cancelSup"/.test(supState(c2.supplier));S.sup='agreed';const a5=!/data-act="cancelSup"/.test(supState(c2.supplier));
      add('Offers undo only while it can really work','Code check on the screens Sam and Jordan see',a1&&a2&&a3&&a4&&a5,`reminder: cancel before send ${a1?'✓':'✗'}, no undo after send ${a2?'✓':'✗'}; move: move-back offered ${a3?'✓':'✗'}; supplier: cancel while waiting ${a4?'✓':'✗'}, none once agreed ${a5?'✓':'✗'}`)}
-    rows.push({name:'Low point within ±10% of what really happened',method:'Shadow mode on real businesses',ok:null,detail:'Needs real outcomes: not runnable on sample data'});
+    {const v1=await runCase({rules:'v1'});const p1=(await q('Eval: payroll series found by rules_v1',`SELECT count(*) AS n FROM rec WHERE category = 'Payroll'`))[0].n;
+     const v2=await runCase({rules:'v2'});const p2=(await q('Eval: payroll series found by rules_v2',`SELECT count(*) AS n, min(every_days) AS every FROM rec WHERE category = 'Payroll'`))[0];
+     add('Finds payroll even when the bank adds a new reference number each run','Code check on the regular payments found, rules_v1 vs rules_v2',p1===0&&p2.n===1&&p2.every===14&&v2.finLow<v1.finLow,`rules_v1: ${p1} payroll series, headline low ${money(v1.finLow)}; rules_v2: ${p2.n} series every ${p2.every} days, headline low ${money(v2.finLow)}`);
+     add('The decision record names the rules version','Code check on the decision record',v2.record.rules_version==='rules_v2'&&v1.record.rules_version==='rules_v1',`rules_version = ${v2.record.rules_version} (and ${v1.record.rules_version} when switched)`)}
+    rows.push({name:'Low point close to what really happened',method:'Backtest on 80 sample businesses (Scorecard below), then shadow mode on real ones',ok:null,detail:'Not a one-business check: see the Scorecard for rules_v2’s accuracy across 80 businesses'});
     rows.push({name:'Reminder wording is polite and on-brand',method:'Model grader, then human review',ok:null,detail:'No AI-written text in v0'});
   }catch(e){$('evalsum').innerHTML=`<span class="err">Evals stopped: ${esc(e.message)}</span>`}
-  for(const k of ['bStale','bDup','bUncat','hire'])$(k).checked=keep[k];$('late').value=keep.late;$('buf').value=keep.buf;
+  for(const k of ['bStale','bDup','bUncat','hire'])$(k).checked=keep[k];$('late').value=keep.late;$('buf').value=keep.buf;$('rules').value=keep.rules;
   Object.assign(S,JSON.parse(snap));S.silent=false;
   await run();busy=false;$('runEvals').disabled=false;
   const ran=rows.filter(r=>r.ok!==null),pass=ran.filter(r=>r.ok).length;
@@ -631,6 +676,43 @@ async function runEvals(){
   $('evals').innerHTML=`<table><thead><tr><th>Behaviour</th><th>How it’s checked</th><th>Result</th><th>Detail</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="white-space:normal">${esc(r.name)}</td><td style="white-space:normal">${esc(r.method)}</td><td style="font-weight:600;color:${r.ok===null?'var(--mute)':r.ok?'var(--ok)':'var(--bad)'}">${r.ok===null?'Not run here':r.ok?'✓ Pass':'✗ Fail'}</td><td style="white-space:normal" class="note">${esc(r.detail)}</td></tr>`).join('')}</tbody></table>`;
 }
 
+
+/* ---------- scorecard: the backtest, same SQL as backtest/ ---------- */
+const SCORE_LABEL={status_quo:'Today: balance minus next payroll',v1:'rules_v1 (before)',v2:'rules_v2 (now)',v3_trial:'v3 trial (backtest only, not in this page)'};
+let SCORE=null;
+const pct=(a,b,p)=>`${a} of ${b} (${p}%)`;
+function scoreTable(sc){
+  return `<table><thead><tr><th>Method</th><th class="n">Surprise overdrafts per 100 business-months</th><th class="n">Overdrafts warned 7+ days ahead</th><th class="n">Buffer dips warned 7+ days ahead</th><th class="n">Warnings that were wrong</th><th class="n">Runs blocked by data checks</th><th class="n">Low point within half the buffer</th></tr></thead><tbody>${sc.map(r=>`<tr${r.method==='v2'?' class="hl"':''}><td style="white-space:normal">${esc(SCORE_LABEL[r.method]||r.method)}</td><td class="n">${r.surprise_overdrafts_per_100_bm}</td><td class="n">${pct(r.overdrafts_caught,r.overdrafts,r.overdrafts_caught_pct)}</td><td class="n">${pct(r.dips_caught,r.dips,r.dips_caught_pct)}</td><td class="n">${pct(r.false_alarms,r.warnings,r.false_alarm_pct)}</td><td class="n">${r.blocked_pct}%</td><td class="n">${r.low_point_accuracy_pct==null?'n/a':r.low_point_accuracy_pct+'%'}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:6px 0 0">Lower is better in the first column. Higher is better in the warned and accuracy columns. Targets: METRICS.md.</p>`}
+function causeTable(list,key){const by={};for(const r of list){(by[r.cause]=by[r.cause]||{v1:0,v2:0})[r.method]=r[key]}
+  const rows=Object.entries(by).filter(([c,v])=>v.v1||v.v2).sort((a,b)=>b[1].v1-a[1].v1||b[1].v2-a[1].v2);
+  return `<table><thead><tr><th>Cause</th><th class="n">rules_v1</th><th class="n">rules_v2</th></tr></thead><tbody>${rows.map(([c,v])=>`<tr><td style="white-space:normal">${esc(c)}</td><td class="n">${v.v1}</td><td class="n">${v.v2}</td></tr>`).join('')}</tbody></table>`}
+function showScore(j){$('score').innerHTML=scoreTable(j.scorecard);
+  $('scoreMiss').innerHTML=causeTable(j.miss_causes.filter(r=>r.method!=='v3_trial'),'misses');
+  $('scoreFalse').innerHTML=causeTable(j.false_alarm_causes.filter(r=>r.method!=='v3_trial'),'false_alarms')}
+async function loadScore(){
+  try{const r=await fetch('metrics/results.json');if(!r.ok)throw new Error(r.status);SCORE=await r.json();showScore(SCORE);
+    $('scoreNote').textContent='From metrics/results.json, written by backtest/run_backtest.py (Python DuckDB). Re-run it here to check the numbers.'}
+  catch(e){$('score').innerHTML='<p class="note">The scorecard loads its files from the web server. Open this page from GitHub Pages or a local server (see the README), not straight from disk.</p>';$('runBacktest').disabled=true}}
+const sqlStatements=t=>t.split('\n').filter(l=>!l.trim().startsWith('--')).join('\n').split(';').map(x=>x.trim()).filter(Boolean);
+async function runBacktestHere(){
+  const btn=$('runBacktest');btn.disabled=true;$('scoreNote').textContent='Loading 80 businesses and running the backtest…';const t0=performance.now();
+  try{
+    const get=async f=>{const r=await fetch(f);if(!r.ok)throw new Error('Could not load '+f);return r.text()};
+    for(const f of ['businesses','transactions','invoices'])await db.registerFileText('bt_'+f+'.csv',await get('backtest/data/'+f+'.csv'));
+    const c2=await db.connect();
+    try{await c2.query("ATTACH ':memory:' AS bt");}catch(e){}
+    await c2.query('USE bt');
+    let n=0;for(const f of ['backtest/load.sql','backtest/backtest.sql','backtest/metrics.sql'])for(const st of sqlStatements(await get(f))){await c2.query(st.replaceAll("'backtest/data/","'bt_"));n++}
+    const res=await c2.query('SELECT * FROM scorecard');
+    const sc=res.toArray().map(r=>{const o=r.toJSON();for(const k in o)o[k]=norm(o[k]);return o});
+    const ms=performance.now()-t0;
+    const diff=[];if(SCORE)for(const r of sc){const w=SCORE.scorecard.find(x=>x.method===r.method);for(const k in r)if(typeof r[k]==='number'&&(!w||Math.abs(r[k]-w[k])>0.051))diff.push(`${r.method}.${k}`)}
+    showScore({...(SCORE||{miss_causes:[],false_alarm_causes:[]}),scorecard:sc});
+    $('scoreNote').innerHTML=`Ran ${n} SQL statements on DuckDB ${esc(ver)} in this browser in ${(ms/1000).toFixed(1)} s. `+(SCORE?(diff.length?`<span class="err">Differs from metrics/results.json: ${esc(diff.join(', '))}</span>`:'<span class="ok">Same numbers as metrics/results.json.</span>'):'');
+    window.__PC_SCORE__={sc,diff};
+  }catch(e){$('scoreNote').innerHTML=`<span class="err">Backtest stopped: ${esc(e.message)}</span>`;console.error(e)}
+  btn.disabled=false}
+$('runBacktest').onclick=runBacktestHere;
 
 /* ---------- persona journeys ---------- */
 let JP='owner';const JS={owner:0,bookkeeper:0,team:0,reviewer:0};
@@ -728,7 +810,8 @@ $('jStage').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;cons
 /* ---------- wire up ---------- */
 let busy=false,again=false;
 async function go(){if(busy){again=true;return}busy=true;try{await run()}catch(e){$('answer').textContent='Something went wrong running the queries.';$('sub').innerHTML=`<span class="err">${esc(e.message)}</span>`;console.error(e)}busy=false;if(again){again=false;go()}}
-['buf','late','hire','bal','bStale','bDup','bUncat'].forEach(id=>$(id).addEventListener('input',go));
+['buf','late','hire','bal','bStale','bDup','bUncat','rules'].forEach(id=>$(id).addEventListener('input',go));
+$('rules').addEventListener('change',go);
 $('runEvals').onclick=runEvals;
 $('copyRec').onclick=async()=>{try{await navigator.clipboard.writeText($('record').textContent);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy blocked here. Select the text instead.'}};
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await loadUpload(f);go()}catch(err){$('upmsg').innerHTML=`<span class="err">${esc(err.message)}</span>`}};
@@ -744,7 +827,7 @@ addEventListener('hashchange',()=>{const p=fromHash();if(p!==JP)setPersona(p)});
 $('jBack').onclick=()=>{JS[JP]=Math.max(0,JS[JP]-1);renderJourney()};
 $('jNext').onclick=()=>{if($('jNext').disabled)return;const n=JOURNEYS[JP].steps.length;if(JS[JP]<n-1){JS[JP]++;renderJourney()}else{const nx={owner:'bookkeeper',bookkeeper:'team',team:'reviewer'}[JP];setPersona(nx,0)}};
 setPersona(fromHash());
-(async()=>{try{await startDB();await loadSample();await go()}catch(e){
+(async()=>{try{await startDB();await loadSample();await go();loadScore()}catch(e){
   $('engine').innerHTML='<span class="err">DuckDB could not start in this viewer</span>';
   $('answer').textContent='The data engine couldn’t start here.';
   $('sub').innerHTML=`This demo runs DuckDB inside your browser. This viewer blocked it (${esc(e.message)}). Open the downloadable HTML file in Chrome, Edge or Safari instead.`;console.error(e)}})();

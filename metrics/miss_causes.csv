@@ -1,0 +1,293 @@
+business_id,event_day,method,as_of,kind,too_rosy,cause
+B01,2026-04-17,v1,2026-04-07,one_off,3746.0,A one-off purchase
+B01,2026-05-10,v1,2026-04-28,invoice,13858.0,A customer paid later than usual
+B01,2026-05-15,v1,2026-05-05,invoice,13858.0,A customer paid later than usual
+B01,2026-06-19,v1,2026-06-09,transfer,3600.0,A data check blocked advice that week
+B01,2026-07-10,v1,2026-06-30,one_off,12707.0,A data check blocked advice that week
+B01,2026-08-01,v1,2026-07-21,invoice,10761.0,A customer paid later than usual
+B01,2026-08-14,v1,2026-08-04,quarterly,5470.0,"Saw a dip, but dated it more than 3 days late"
+B01,2026-10-02,v1,2026-09-22,invoice,9544.0,"Saw a dip, but dated it more than 3 days late"
+B02,2026-04-24,v1,2026-04-14,payroll,26686.0,Payee not recognized: the bank description changes each time
+B02,2026-05-08,v1,2026-04-28,payroll,26652.0,Payee not recognized: the bank description changes each time
+B03,2026-10-09,v1,2026-09-29,payroll,30552.0,Payee not recognized: the bank description changes each time
+B04,2026-07-10,v1,2026-06-30,payroll,11268.0,Payee not recognized: the bank description changes each time
+B07,2026-04-15,v1,2026-04-07,payroll,14809.0,Payee not recognized: the bank description changes each time
+B07,2026-05-01,v1,2026-04-21,invoice,22940.0,A customer paid later than usual
+B07,2026-05-15,v1,2026-05-05,payroll,14390.0,Payee not recognized: the bank description changes each time
+B08,2026-04-15,v1,2026-04-07,payroll,27266.0,Payee not recognized: the bank description changes each time
+B08,2026-04-30,v1,2026-04-21,payroll,28524.0,Payee not recognized: the bank description changes each time
+B08,2026-05-20,v1,2026-05-12,payroll,28092.0,Payee not recognized: the bank description changes each time
+B08,2026-07-15,v1,2026-07-07,payroll,28480.0,Payee not recognized: the bank description changes each time
+B08,2026-08-01,v1,2026-07-21,payroll,27348.0,Payee not recognized: the bank description changes each time
+B09,2026-09-15,v1,2026-09-08,invoice,26016.0,A customer paid later than usual
+B09,2026-10-01,v1,2026-09-22,invoice,8572.0,A customer paid later than usual
+B12,2026-09-30,v1,2026-09-22,payroll,28596.0,Payee not recognized: the bank description changes each time
+B13,2026-07-25,v1,2026-07-14,one_off,8062.0,A one-off purchase
+B16,2026-10-05,v1,2026-09-22,quarterly,11890.0,A quarterly bill (the rules only look for monthly or more often)
+B18,2026-07-03,v1,2026-06-23,invoice,10029.0,"Saw a dip, but dated it more than 3 days late"
+B20,2026-07-05,v1,2026-06-23,owner_sweep,31000.0,A regular bill a little off on amount or date
+B20,2026-07-10,v1,2026-06-30,quarterly,13580.0,A quarterly bill (the rules only look for monthly or more often)
+B20,2026-10-10,v1,2026-09-29,quarterly,13580.0,A quarterly bill (the rules only look for monthly or more often)
+B21,2026-07-17,v1,2026-07-07,payroll,23798.0,Payee not recognized: the bank description changes each time
+B21,2026-08-17,v1,2026-08-04,payroll,23226.0,Payee not recognized: the bank description changes each time
+B21,2026-09-11,v1,2026-09-01,payroll,23338.0,Payee not recognized: the bank description changes each time
+B22,2026-06-03,v1,2026-05-26,invoice,7282.0,"Saw a dip, but dated it more than 3 days late"
+B22,2026-08-01,v1,2026-07-21,one_off,7120.0,A one-off purchase
+B22,2026-09-02,v1,2026-08-25,one_off,6112.0,A one-off purchase
+B22,2026-10-01,v1,2026-09-22,supplier,1689.0,Payee not recognized: the bank description changes each time
+B23,2026-09-04,v1,2026-08-25,payroll,7540.0,Payee not recognized: the bank description changes each time
+B24,2026-06-05,v1,2026-05-26,payroll,23585.0,Payee not recognized: the bank description changes each time
+B24,2026-06-19,v1,2026-06-09,payroll,24206.0,Payee not recognized: the bank description changes each time
+B24,2026-07-03,v1,2026-06-23,payroll,23359.0,Payee not recognized: the bank description changes each time
+B24,2026-07-17,v1,2026-07-07,payroll,23672.0,Payee not recognized: the bank description changes each time
+B24,2026-08-01,v1,2026-07-21,payroll,23826.0,A data check blocked advice that week
+B24,2026-08-14,v1,2026-08-04,payroll,23121.0,Payee not recognized: the bank description changes each time
+B24,2026-09-11,v1,2026-09-01,payroll,23525.0,Payee not recognized: the bank description changes each time
+B27,2026-04-16,v1,2026-04-07,payroll,13621.0,Payee not recognized: the bank description changes each time
+B27,2026-04-21,v1,2026-04-14,invoice,13875.0,A customer paid later than usual
+B27,2026-04-25,v1,2026-04-14,payroll,13621.0,Payee not recognized: the bank description changes each time
+B27,2026-05-15,v1,2026-05-05,payroll,13965.0,Payee not recognized: the bank description changes each time
+B27,2026-08-15,v1,2026-08-04,payroll,13784.0,Payee not recognized: the bank description changes each time
+B27,2026-09-16,v1,2026-09-08,payroll,14187.0,Payee not recognized: the bank description changes each time
+B28,2026-06-12,v1,2026-06-02,fuel,50.0,A data check blocked advice that week
+B30,2026-07-03,v1,2026-06-23,owner_sweep,10000.0,A regular bill a little off on amount or date
+B30,2026-07-17,v1,2026-07-07,invoice,8375.0,A customer paid later than usual
+B32,2026-10-09,v1,2026-09-29,invoice,9632.0,A customer paid later than usual
+B33,2026-06-12,v1,2026-06-02,invoice,4953.0,A data check blocked advice that week
+B33,2026-07-24,v1,2026-07-14,quarterly,16260.0,A quarterly bill (the rules only look for monthly or more often)
+B33,2026-08-21,v1,2026-08-11,one_off,4605.0,A one-off purchase
+B33,2026-08-25,v1,2026-08-18,invoice,20738.0,A customer paid later than usual
+B34,2026-07-24,v1,2026-07-14,payroll,19088.0,Payee not recognized: the bank description changes each time
+B34,2026-08-14,v1,2026-08-04,payroll,19448.0,A data check blocked advice that week
+B34,2026-08-21,v1,2026-08-11,payroll,19380.0,A data check blocked advice that week
+B34,2026-09-20,v1,2026-09-08,payroll,19774.0,Payee not recognized: the bank description changes each time
+B35,2026-05-08,v1,2026-04-28,invoice,14609.0,A customer paid later than usual
+B37,2026-09-11,v1,2026-09-01,payroll,9483.0,Payee not recognized: the bank description changes each time
+B37,2026-09-25,v1,2026-09-15,payroll,9434.0,Payee not recognized: the bank description changes each time
+B37,2026-10-09,v1,2026-09-29,payroll,9795.0,Payee not recognized: the bank description changes each time
+B38,2026-06-05,v1,2026-05-26,card_sales,777.0,Card sales came in below normal
+B45,2026-05-01,v1,2026-04-21,invoice,25556.0,"Saw a dip, but dated it more than 3 days late"
+B47,2026-09-11,v1,2026-09-01,payroll,23029.0,Payee not recognized: the bank description changes each time
+B47,2026-09-25,v1,2026-09-15,payroll,22407.0,Payee not recognized: the bank description changes each time
+B48,2026-05-29,v1,2026-05-19,invoice,9769.0,A customer paid later than usual
+B49,2026-06-20,v1,2026-06-09,one_off,7662.0,A one-off purchase
+B49,2026-09-04,v1,2026-08-25,invoice,5067.0,A customer paid later than usual
+B51,2026-09-30,v1,2026-09-22,invoice,19027.0,"Saw a dip, but dated it more than 3 days late"
+B52,2026-08-20,v1,2026-08-11,one_off,8474.0,A one-off purchase
+B53,2026-07-04,v1,2026-06-23,one_off,8997.0,A one-off purchase
+B53,2026-07-10,v1,2026-06-30,one_off,13567.0,A one-off purchase
+B57,2026-05-01,v1,2026-04-21,invoice,5941.0,A customer paid later than usual
+B57,2026-07-03,v1,2026-06-23,owner_sweep,8000.0,A regular bill a little off on amount or date
+B57,2026-10-10,v1,2026-09-29,invoice,5895.0,A data check blocked advice that week
+B60,2026-08-31,v1,2026-08-18,owner_sweep,13000.0,A regular bill a little off on amount or date
+B61,2026-09-11,v1,2026-09-01,one_off,8688.0,A one-off purchase
+B62,2026-05-13,v1,2026-05-05,quarterly,23400.0,"Saw a dip, but dated it more than 3 days late"
+B62,2026-08-14,v1,2026-08-04,quarterly,23400.0,"Saw a dip, but dated it more than 3 days late"
+B63,2026-07-10,v1,2026-06-30,payroll,20176.0,Payee not recognized: the bank description changes each time
+B63,2026-09-18,v1,2026-09-08,payroll,19482.0,Payee not recognized: the bank description changes each time
+B64,2026-04-25,v1,2026-04-14,one_off,6081.0,"Saw a dip, but dated it more than 3 days late"
+B65,2026-04-17,v1,2026-04-07,payroll,29604.0,Payee not recognized: the bank description changes each time
+B65,2026-05-15,v1,2026-05-05,payroll,29585.0,Payee not recognized: the bank description changes each time
+B66,2026-05-01,v1,2026-04-21,invoice,8233.0,A data check blocked advice that week
+B66,2026-06-26,v1,2026-06-16,invoice,8885.0,A customer paid later than usual
+B66,2026-07-03,v1,2026-06-23,invoice,7698.0,A customer paid later than usual
+B67,2026-06-12,v1,2026-06-02,payroll,23137.0,Payee not recognized: the bank description changes each time
+B67,2026-07-10,v1,2026-06-30,payroll,22913.0,Payee not recognized: the bank description changes each time
+B68,2026-04-20,v1,2026-04-07,quarterly,17410.0,"Saw a dip, but dated it more than 3 days late"
+B68,2026-07-24,v1,2026-07-14,quarterly,17410.0,A quarterly bill (the rules only look for monthly or more often)
+B72,2026-10-02,v1,2026-09-22,one_off,8470.0,A one-off purchase
+B73,2026-06-05,v1,2026-05-26,one_off,4235.0,A one-off purchase
+B73,2026-06-19,v1,2026-06-09,transfer,2400.0,A regular bill a little off on amount or date
+B73,2026-07-17,v1,2026-07-07,invoice,9141.0,A customer paid later than usual
+B73,2026-10-09,v1,2026-09-29,invoice,9795.0,A customer paid later than usual
+B75,2026-05-22,v1,2026-05-12,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B75,2026-06-19,v1,2026-06-09,invoice,8632.0,A customer paid later than usual
+B75,2026-08-15,v1,2026-08-04,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B75,2026-08-20,v1,2026-08-11,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B77,2026-10-10,v1,2026-09-29,payroll,20571.0,Payee not recognized: the bank description changes each time
+B80,2026-05-01,v1,2026-04-21,invoice,18773.0,A customer paid later than usual
+B80,2026-07-01,v1,2026-06-23,owner_sweep,19000.0,A regular bill a little off on amount or date
+B80,2026-08-28,v1,2026-08-18,owner_sweep,21000.0,A regular bill a little off on amount or date
+B01,2026-04-17,v2,2026-04-07,one_off,3746.0,A one-off purchase
+B01,2026-05-10,v2,2026-04-28,invoice,13858.0,A customer paid later than usual
+B01,2026-05-15,v2,2026-05-05,invoice,13858.0,A customer paid later than usual
+B01,2026-06-19,v2,2026-06-09,transfer,3600.0,A data check blocked advice that week
+B01,2026-07-10,v2,2026-06-30,one_off,12707.0,A data check blocked advice that week
+B01,2026-08-01,v2,2026-07-21,invoice,10761.0,A customer paid later than usual
+B01,2026-08-14,v2,2026-08-04,quarterly,5470.0,"Saw a dip, but dated it more than 3 days late"
+B01,2026-10-02,v2,2026-09-22,invoice,9544.0,"Saw a dip, but dated it more than 3 days late"
+B02,2026-04-24,v2,2026-04-14,invoice,16300.0,"Saw a dip, but dated it more than 3 days late"
+B02,2026-05-08,v2,2026-04-28,invoice,16300.0,A customer paid later than usual
+B04,2026-07-10,v2,2026-06-30,one_off,4560.0,A one-off purchase
+B07,2026-04-15,v2,2026-04-07,invoice,10266.0,A customer paid later than usual
+B07,2026-05-01,v2,2026-04-21,invoice,22940.0,A customer paid later than usual
+B07,2026-05-15,v2,2026-05-05,invoice,10080.0,A customer paid later than usual
+B08,2026-07-15,v2,2026-07-07,invoice,12367.0,"Saw a dip, but dated it more than 3 days late"
+B09,2026-09-15,v2,2026-09-08,invoice,26016.0,A customer paid later than usual
+B09,2026-10-01,v2,2026-09-22,invoice,8572.0,A customer paid later than usual
+B13,2026-07-25,v2,2026-07-14,one_off,8062.0,A one-off purchase
+B16,2026-10-05,v2,2026-09-22,quarterly,11890.0,A quarterly bill (the rules only look for monthly or more often)
+B18,2026-07-03,v2,2026-06-23,invoice,10029.0,"Saw a dip, but dated it more than 3 days late"
+B20,2026-07-05,v2,2026-06-23,owner_sweep,31000.0,A regular bill a little off on amount or date
+B20,2026-07-10,v2,2026-06-30,quarterly,13580.0,A quarterly bill (the rules only look for monthly or more often)
+B20,2026-10-10,v2,2026-09-29,quarterly,13580.0,A quarterly bill (the rules only look for monthly or more often)
+B21,2026-08-17,v2,2026-08-04,quarterly,13370.0,A quarterly bill (the rules only look for monthly or more often)
+B21,2026-09-11,v2,2026-09-01,invoice,14009.0,A customer paid later than usual
+B22,2026-06-03,v2,2026-05-26,invoice,7282.0,"Saw a dip, but dated it more than 3 days late"
+B22,2026-09-02,v2,2026-08-25,one_off,6112.0,A one-off purchase
+B23,2026-09-04,v2,2026-08-25,one_off,2882.0,A one-off purchase
+B24,2026-06-19,v2,2026-06-09,transfer,3900.0,"Saw a dip, but dated it more than 3 days late"
+B24,2026-08-01,v2,2026-07-21,payroll,321.0,A data check blocked advice that week
+B26,2026-05-01,v2,2026-04-21,invoice,4905.0,"Saw a dip, but dated it more than 3 days late"
+B27,2026-04-16,v2,2026-04-07,invoice,8872.0,A customer paid later than usual
+B27,2026-04-21,v2,2026-04-14,invoice,13875.0,A customer paid later than usual
+B27,2026-04-25,v2,2026-04-14,quarterly,8780.0,A quarterly bill (the rules only look for monthly or more often)
+B27,2026-09-16,v2,2026-09-08,payroll,373.0,Payee not recognized: the bank description changes each time
+B28,2026-06-12,v2,2026-06-02,fuel,50.0,A data check blocked advice that week
+B30,2026-07-03,v2,2026-06-23,owner_sweep,10000.0,A regular bill a little off on amount or date
+B30,2026-07-17,v2,2026-07-07,invoice,8375.0,A customer paid later than usual
+B31,2026-08-29,v2,2026-08-18,one_off,6603.0,A one-off purchase
+B31,2026-09-01,v2,2026-08-25,one_off,6603.0,A one-off purchase
+B32,2026-10-09,v2,2026-09-29,invoice,9632.0,A customer paid later than usual
+B33,2026-06-12,v2,2026-06-02,invoice,4953.0,A data check blocked advice that week
+B33,2026-07-24,v2,2026-07-14,quarterly,16260.0,A quarterly bill (the rules only look for monthly or more often)
+B33,2026-08-21,v2,2026-08-11,one_off,4605.0,A one-off purchase
+B33,2026-08-25,v2,2026-08-18,invoice,20738.0,A customer paid later than usual
+B34,2026-07-24,v2,2026-07-14,invoice,17935.0,A customer paid later than usual
+B34,2026-08-14,v2,2026-08-04,one_off,13378.0,A data check blocked advice that week
+B34,2026-08-21,v2,2026-08-11,invoice,11071.0,A data check blocked advice that week
+B34,2026-09-20,v2,2026-09-08,card_sales,890.0,"Saw a dip, but dated it more than 3 days late"
+B35,2026-05-08,v2,2026-04-28,invoice,14609.0,A customer paid later than usual
+B37,2026-09-25,v2,2026-09-15,invoice,3277.0,A customer paid later than usual
+B37,2026-10-09,v2,2026-09-29,one_off,4666.0,A one-off purchase
+B38,2026-06-05,v2,2026-05-26,card_sales,777.0,Card sales came in below normal
+B40,2026-06-15,v2,2026-06-02,one_off,2284.0,A one-off purchase
+B40,2026-07-01,v2,2026-06-23,invoice,1639.0,"Saw a dip, but dated it more than 3 days late"
+B40,2026-08-01,v2,2026-07-21,invoice,3334.0,A customer paid later than usual
+B40,2026-08-15,v2,2026-08-04,invoice,3334.0,A customer paid later than usual
+B45,2026-05-01,v2,2026-04-21,invoice,25556.0,"Saw a dip, but dated it more than 3 days late"
+B45,2026-06-12,v2,2026-06-02,one_off,8122.0,A one-off purchase
+B45,2026-07-10,v2,2026-06-30,invoice,11861.0,"Saw a dip, but dated it more than 3 days late"
+B47,2026-09-11,v2,2026-09-01,invoice,10090.0,A customer paid later than usual
+B47,2026-09-25,v2,2026-09-15,invoice,20609.0,A customer paid later than usual
+B48,2026-05-29,v2,2026-05-19,invoice,9769.0,A customer paid later than usual
+B49,2026-06-20,v2,2026-06-09,one_off,7662.0,A one-off purchase
+B49,2026-09-04,v2,2026-08-25,invoice,5067.0,A customer paid later than usual
+B51,2026-09-30,v2,2026-09-22,invoice,19027.0,"Saw a dip, but dated it more than 3 days late"
+B52,2026-08-20,v2,2026-08-11,one_off,8474.0,A one-off purchase
+B53,2026-07-04,v2,2026-06-23,one_off,8997.0,A one-off purchase
+B53,2026-07-10,v2,2026-06-30,one_off,13567.0,A one-off purchase
+B57,2026-05-01,v2,2026-04-21,invoice,5941.0,A customer paid later than usual
+B57,2026-07-03,v2,2026-06-23,owner_sweep,8000.0,A regular bill a little off on amount or date
+B57,2026-10-10,v2,2026-09-29,invoice,5895.0,A data check blocked advice that week
+B60,2026-08-31,v2,2026-08-18,owner_sweep,13000.0,A regular bill a little off on amount or date
+B61,2026-09-11,v2,2026-09-01,one_off,8688.0,A one-off purchase
+B62,2026-05-13,v2,2026-05-05,quarterly,23400.0,A quarterly bill (the rules only look for monthly or more often)
+B62,2026-06-05,v2,2026-05-26,invoice,11908.0,A customer paid later than usual
+B62,2026-08-14,v2,2026-08-04,quarterly,23400.0,A quarterly bill (the rules only look for monthly or more often)
+B63,2026-07-10,v2,2026-06-30,invoice,5945.0,A customer paid later than usual
+B63,2026-09-18,v2,2026-09-08,invoice,13906.0,A customer paid later than usual
+B64,2026-04-25,v2,2026-04-14,one_off,6081.0,"Saw a dip, but dated it more than 3 days late"
+B65,2026-05-15,v2,2026-05-05,invoice,17764.0,A customer paid later than usual
+B66,2026-05-01,v2,2026-04-21,invoice,8233.0,A data check blocked advice that week
+B66,2026-06-26,v2,2026-06-16,invoice,8885.0,A customer paid later than usual
+B66,2026-07-03,v2,2026-06-23,invoice,7698.0,A customer paid later than usual
+B67,2026-06-12,v2,2026-06-02,invoice,12969.0,A customer paid later than usual
+B68,2026-04-20,v2,2026-04-07,quarterly,17410.0,"Saw a dip, but dated it more than 3 days late"
+B68,2026-07-24,v2,2026-07-14,quarterly,17410.0,A quarterly bill (the rules only look for monthly or more often)
+B72,2026-10-02,v2,2026-09-22,one_off,8470.0,A one-off purchase
+B73,2026-06-05,v2,2026-05-26,one_off,4235.0,A one-off purchase
+B73,2026-06-19,v2,2026-06-09,transfer,2400.0,A regular bill a little off on amount or date
+B73,2026-07-17,v2,2026-07-07,invoice,9141.0,A customer paid later than usual
+B73,2026-10-09,v2,2026-09-29,invoice,9795.0,A customer paid later than usual
+B75,2026-05-22,v2,2026-05-12,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B75,2026-06-19,v2,2026-06-09,invoice,8632.0,A customer paid later than usual
+B75,2026-08-15,v2,2026-08-04,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B75,2026-08-20,v2,2026-08-11,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B76,2026-08-01,v2,2026-07-21,invoice,5012.0,A customer paid later than usual
+B77,2026-10-10,v2,2026-09-29,card_sales,2129.0,Card sales came in below normal
+B80,2026-05-01,v2,2026-04-21,invoice,18773.0,A customer paid later than usual
+B80,2026-07-01,v2,2026-06-23,owner_sweep,19000.0,A regular bill a little off on amount or date
+B80,2026-08-28,v2,2026-08-18,owner_sweep,21000.0,A regular bill a little off on amount or date
+B01,2026-04-17,v3_trial,2026-04-07,one_off,3746.0,"Saw a dip, but dated it more than 3 days late"
+B01,2026-05-10,v3_trial,2026-04-28,quarterly,5470.0,"Saw a dip, but dated it more than 3 days late"
+B01,2026-06-19,v3_trial,2026-06-09,transfer,3600.0,A data check blocked advice that week
+B01,2026-07-10,v3_trial,2026-06-30,one_off,12707.0,A data check blocked advice that week
+B01,2026-08-01,v3_trial,2026-07-21,invoice,10761.0,A customer paid later than usual
+B01,2026-08-14,v3_trial,2026-08-04,quarterly,5470.0,"Saw a dip, but dated it more than 3 days late"
+B01,2026-10-02,v3_trial,2026-09-22,invoice,9544.0,"Saw a dip, but dated it more than 3 days late"
+B02,2026-05-08,v3_trial,2026-04-28,invoice,16300.0,A customer paid later than usual
+B04,2026-07-10,v3_trial,2026-06-30,one_off,4560.0,A one-off purchase
+B07,2026-04-15,v3_trial,2026-04-07,invoice,10266.0,A customer paid later than usual
+B07,2026-05-01,v3_trial,2026-04-21,invoice,12860.0,"Saw a dip, but dated it more than 3 days late"
+B09,2026-09-15,v3_trial,2026-09-08,invoice,26016.0,A customer paid later than usual
+B09,2026-10-01,v3_trial,2026-09-22,invoice,8572.0,A customer paid later than usual
+B13,2026-07-25,v3_trial,2026-07-14,one_off,8062.0,A one-off purchase
+B16,2026-10-05,v3_trial,2026-09-22,quarterly,11890.0,A quarterly bill (the rules only look for monthly or more often)
+B18,2026-07-03,v3_trial,2026-06-23,invoice,10029.0,"Saw a dip, but dated it more than 3 days late"
+B20,2026-07-05,v3_trial,2026-06-23,owner_sweep,31000.0,A regular bill a little off on amount or date
+B20,2026-07-10,v3_trial,2026-06-30,quarterly,13580.0,A quarterly bill (the rules only look for monthly or more often)
+B20,2026-10-10,v3_trial,2026-09-29,quarterly,13580.0,A quarterly bill (the rules only look for monthly or more often)
+B21,2026-08-17,v3_trial,2026-08-04,quarterly,13370.0,A quarterly bill (the rules only look for monthly or more often)
+B21,2026-09-11,v3_trial,2026-09-01,invoice,14009.0,A customer paid later than usual
+B22,2026-06-03,v3_trial,2026-05-26,invoice,7282.0,"Saw a dip, but dated it more than 3 days late"
+B22,2026-09-02,v3_trial,2026-08-25,one_off,6112.0,A one-off purchase
+B23,2026-09-04,v3_trial,2026-08-25,one_off,2882.0,A one-off purchase
+B24,2026-06-19,v3_trial,2026-06-09,transfer,3900.0,"Saw a dip, but dated it more than 3 days late"
+B24,2026-08-01,v3_trial,2026-07-21,payroll,321.0,A data check blocked advice that week
+B26,2026-05-01,v3_trial,2026-04-21,invoice,4905.0,"Saw a dip, but dated it more than 3 days late"
+B27,2026-04-16,v3_trial,2026-04-07,invoice,8872.0,A customer paid later than usual
+B27,2026-04-21,v3_trial,2026-04-14,invoice,13875.0,A customer paid later than usual
+B27,2026-04-25,v3_trial,2026-04-14,quarterly,8780.0,A quarterly bill (the rules only look for monthly or more often)
+B27,2026-09-16,v3_trial,2026-09-08,payroll,373.0,"Saw a dip, but dated it more than 3 days late"
+B28,2026-06-12,v3_trial,2026-06-02,fuel,50.0,A data check blocked advice that week
+B31,2026-08-29,v3_trial,2026-08-18,one_off,6603.0,A one-off purchase
+B31,2026-09-01,v3_trial,2026-08-25,one_off,6603.0,A one-off purchase
+B33,2026-06-12,v3_trial,2026-06-02,payroll,81.0,A data check blocked advice that week
+B33,2026-07-24,v3_trial,2026-07-14,quarterly,16260.0,"Saw a dip, but dated it more than 3 days late"
+B33,2026-08-25,v3_trial,2026-08-18,one_off,7844.0,"Saw a dip, but dated it more than 3 days late"
+B34,2026-07-24,v3_trial,2026-07-14,invoice,7943.0,A customer paid later than usual
+B34,2026-08-14,v3_trial,2026-08-04,one_off,13378.0,A data check blocked advice that week
+B34,2026-08-21,v3_trial,2026-08-11,invoice,11071.0,A data check blocked advice that week
+B35,2026-05-08,v3_trial,2026-04-28,invoice,14609.0,A customer paid later than usual
+B37,2026-09-25,v3_trial,2026-09-15,invoice,3277.0,A customer paid later than usual
+B37,2026-10-09,v3_trial,2026-09-29,one_off,4666.0,A one-off purchase
+B38,2026-06-05,v3_trial,2026-05-26,card_sales,777.0,Card sales came in below normal
+B40,2026-06-15,v3_trial,2026-06-02,one_off,2284.0,A one-off purchase
+B40,2026-07-01,v3_trial,2026-06-23,invoice,1639.0,"Saw a dip, but dated it more than 3 days late"
+B40,2026-08-01,v3_trial,2026-07-21,invoice,3334.0,A customer paid later than usual
+B40,2026-08-15,v3_trial,2026-08-04,invoice,1684.0,A customer paid later than usual
+B45,2026-05-01,v3_trial,2026-04-21,invoice,13532.0,"Saw a dip, but dated it more than 3 days late"
+B45,2026-06-12,v3_trial,2026-06-02,one_off,8122.0,A one-off purchase
+B47,2026-09-11,v3_trial,2026-09-01,payroll,719.0,"Saw a dip, but dated it more than 3 days late"
+B49,2026-06-20,v3_trial,2026-06-09,one_off,7662.0,A one-off purchase
+B49,2026-09-04,v3_trial,2026-08-25,invoice,5067.0,"Saw a dip, but dated it more than 3 days late"
+B52,2026-08-20,v3_trial,2026-08-11,one_off,8474.0,A one-off purchase
+B53,2026-07-04,v3_trial,2026-06-23,one_off,8997.0,A one-off purchase
+B53,2026-07-10,v3_trial,2026-06-30,one_off,13567.0,A one-off purchase
+B57,2026-07-03,v3_trial,2026-06-23,owner_sweep,8000.0,A regular bill a little off on amount or date
+B57,2026-10-10,v3_trial,2026-09-29,invoice,5895.0,A data check blocked advice that week
+B60,2026-08-31,v3_trial,2026-08-18,owner_sweep,13000.0,A regular bill a little off on amount or date
+B61,2026-09-11,v3_trial,2026-09-01,one_off,8688.0,A one-off purchase
+B62,2026-05-13,v3_trial,2026-05-05,quarterly,23400.0,A quarterly bill (the rules only look for monthly or more often)
+B62,2026-06-05,v3_trial,2026-05-26,invoice,11908.0,A customer paid later than usual
+B62,2026-08-14,v3_trial,2026-08-04,quarterly,23400.0,A quarterly bill (the rules only look for monthly or more often)
+B63,2026-07-10,v3_trial,2026-06-30,invoice,5945.0,"Saw a dip, but dated it more than 3 days late"
+B63,2026-09-18,v3_trial,2026-09-08,invoice,13906.0,A customer paid later than usual
+B64,2026-04-25,v3_trial,2026-04-14,one_off,6081.0,"Saw a dip, but dated it more than 3 days late"
+B65,2026-05-15,v3_trial,2026-05-05,invoice,17764.0,"Saw a dip, but dated it more than 3 days late"
+B66,2026-05-01,v3_trial,2026-04-21,invoice,8233.0,A data check blocked advice that week
+B66,2026-06-26,v3_trial,2026-06-16,invoice,8885.0,A customer paid later than usual
+B66,2026-07-03,v3_trial,2026-06-23,invoice,7698.0,A customer paid later than usual
+B67,2026-06-12,v3_trial,2026-06-02,invoice,12969.0,A customer paid later than usual
+B68,2026-04-20,v3_trial,2026-04-07,quarterly,17410.0,"Saw a dip, but dated it more than 3 days late"
+B68,2026-07-24,v3_trial,2026-07-14,quarterly,17410.0,A quarterly bill (the rules only look for monthly or more often)
+B72,2026-10-02,v3_trial,2026-09-22,one_off,8470.0,A one-off purchase
+B73,2026-06-19,v3_trial,2026-06-09,transfer,2400.0,"Saw a dip, but dated it more than 3 days late"
+B73,2026-07-17,v3_trial,2026-07-07,invoice,9141.0,"Saw a dip, but dated it more than 3 days late"
+B75,2026-05-22,v3_trial,2026-05-12,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B75,2026-08-15,v3_trial,2026-08-04,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B75,2026-08-20,v3_trial,2026-08-11,quarterly,16640.0,A quarterly bill (the rules only look for monthly or more often)
+B80,2026-05-01,v3_trial,2026-04-21,invoice,9641.0,"Saw a dip, but dated it more than 3 days late"
+B80,2026-07-01,v3_trial,2026-06-23,owner_sweep,19000.0,A regular bill a little off on amount or date
+B80,2026-08-28,v3_trial,2026-08-18,owner_sweep,21000.0,A regular bill a little off on amount or date

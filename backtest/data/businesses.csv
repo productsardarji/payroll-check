@@ -1,0 +1,81 @@
+business_id,name,segment,staff,pay_schedule,pay_run,pay_anchor,buffer,opening_balance,payroll_desc_varies,supplier_desc_varies,card_desc_varies,has_quarterly_bill
+B01,Granite Plumbing,Plumbing,11,weekly,10130.0,2026-01-02,5000,22800.0,0,0,0,1
+B02,Granite HVAC,HVAC,13,biweekly,27180.0,2026-01-02,11000,42700.0,1,0,0,0
+B03,Granite Electrical,Electrical,14,biweekly,29930.0,2026-01-02,15500,66100.0,1,0,1,0
+B04,Granite Cleaning,Cleaning,6,biweekly,11040.0,2026-01-09,6500,19800.0,1,0,0,0
+B05,Granite Landscaping,Landscaping,8,biweekly,15970.0,2026-01-02,7500,25300.0,1,0,1,0
+B06,Granite Design Studio,Design Studio,9,biweekly,18150.0,2026-01-09,8500,33600.0,0,0,0,0
+B07,Cedar Plumbing,Plumbing,6,semimonthly,14470.0,2026-01-09,6000,28300.0,1,0,0,0
+B08,Cedar HVAC,HVAC,14,semimonthly,28080.0,2026-01-02,15500,46700.0,1,0,0,0
+B09,Cedar Electrical,Electrical,7,semimonthly,15790.0,2026-01-02,8500,31800.0,0,0,0,0
+B10,Cedar Cleaning,Cleaning,9,biweekly,17790.0,2026-01-02,9500,38400.0,0,1,0,0
+B11,Cedar Landscaping,Landscaping,5,biweekly,9790.0,2026-01-02,4000,18300.0,0,0,0,1
+B12,Cedar Design Studio,Design Studio,12,semimonthly,28780.0,2026-01-02,10500,44700.0,1,0,0,0
+B13,Harbor Plumbing,Plumbing,5,biweekly,9470.0,2026-01-09,4000,16100.0,0,0,0,0
+B14,Harbor HVAC,HVAC,10,semimonthly,20680.0,2026-01-02,8000,42100.0,0,0,1,0
+B15,Harbor Electrical,Electrical,13,weekly,12150.0,2026-01-02,5500,25700.0,0,0,1,0
+B16,Harbor Cleaning,Cleaning,8,biweekly,14850.0,2026-01-09,7500,29500.0,0,0,0,1
+B17,Harbor Landscaping,Landscaping,7,biweekly,15660.0,2026-01-02,7000,30100.0,0,0,1,0
+B18,Harbor Design Studio,Design Studio,8,weekly,7900.0,2026-01-09,4000,14400.0,0,1,1,0
+B19,Summit Plumbing,Plumbing,8,biweekly,16390.0,2026-01-02,7500,25900.0,0,0,0,0
+B20,Summit HVAC,HVAC,9,semimonthly,19630.0,2026-01-02,11500,43300.0,0,1,0,1
+B21,Summit Electrical,Electrical,12,biweekly,23300.0,2026-01-02,12500,38900.0,1,0,0,1
+B22,Summit Cleaning,Cleaning,6,semimonthly,13640.0,2026-01-09,6500,22400.0,0,1,0,0
+B23,Summit Landscaping,Landscaping,4,biweekly,7440.0,2026-01-09,2500,13900.0,1,0,0,0
+B24,Summit Design Studio,Design Studio,13,biweekly,23820.0,2026-01-02,9500,36800.0,1,0,0,0
+B25,Willow Plumbing,Plumbing,13,biweekly,26920.0,2026-01-02,15500,58900.0,0,0,0,1
+B26,Willow HVAC,HVAC,7,semimonthly,16580.0,2026-01-09,7500,35100.0,0,1,1,0
+B27,Willow Electrical,Electrical,6,semimonthly,13860.0,2026-01-09,7500,24700.0,1,0,0,1
+B28,Willow Cleaning,Cleaning,8,weekly,8480.0,2026-01-09,3500,17400.0,0,0,0,0
+B29,Willow Landscaping,Landscaping,10,biweekly,19540.0,2026-01-09,8000,29700.0,0,1,0,1
+B30,Willow Design Studio,Design Studio,6,weekly,5600.0,2026-01-02,2500,10900.0,0,0,0,0
+B31,Brookside Plumbing,Plumbing,8,biweekly,17790.0,2026-01-02,10500,30400.0,0,0,1,0
+B32,Brookside HVAC,HVAC,9,biweekly,20330.0,2026-01-02,10000,42400.0,0,1,0,1
+B33,Brookside Electrical,Electrical,13,biweekly,25780.0,2026-01-09,10500,49700.0,0,0,0,1
+B34,Brookside Cleaning,Cleaning,10,biweekly,19460.0,2026-01-09,8000,33000.0,1,0,0,1
+B35,Brookside Landscaping,Landscaping,14,biweekly,30080.0,2026-01-02,16500,66000.0,0,1,0,0
+B36,Brookside Design Studio,Design Studio,13,biweekly,25630.0,2026-01-09,11000,53400.0,0,0,0,0
+B37,Pinecrest Plumbing,Plumbing,5,biweekly,9610.0,2026-01-02,3500,19800.0,1,0,0,0
+B38,Pinecrest HVAC,HVAC,10,biweekly,18820.0,2026-01-02,7000,32500.0,0,0,0,0
+B39,Pinecrest Electrical,Electrical,7,biweekly,13230.0,2026-01-02,7500,25700.0,0,0,0,1
+B40,Pinecrest Cleaning,Cleaning,4,semimonthly,8990.0,2026-01-02,5500,18500.0,0,0,1,0
+B41,Pinecrest Landscaping,Landscaping,6,biweekly,11460.0,2026-01-09,6000,19300.0,0,0,0,1
+B42,Pinecrest Design Studio,Design Studio,14,biweekly,30490.0,2026-01-09,15500,68300.0,1,0,0,0
+B43,Riverbend Plumbing,Plumbing,8,biweekly,15860.0,2026-01-02,8500,30300.0,0,0,0,0
+B44,Riverbend HVAC,HVAC,11,semimonthly,21960.0,2026-01-09,11000,41300.0,0,0,0,0
+B45,Riverbend Electrical,Electrical,12,biweekly,23840.0,2026-01-09,11000,40400.0,0,0,1,0
+B46,Riverbend Cleaning,Cleaning,4,biweekly,8630.0,2026-01-02,5000,19900.0,0,1,1,0
+B47,Riverbend Landscaping,Landscaping,12,biweekly,22550.0,2026-01-02,9500,38100.0,1,0,0,0
+B48,Riverbend Design Studio,Design Studio,9,biweekly,18750.0,2026-01-09,9500,33500.0,0,1,0,0
+B49,Northgate Plumbing,Plumbing,5,biweekly,10760.0,2026-01-09,5000,23000.0,0,0,0,0
+B50,Northgate HVAC,HVAC,5,biweekly,11120.0,2026-01-02,6000,24700.0,0,0,1,0
+B51,Northgate Electrical,Electrical,9,semimonthly,21440.0,2026-01-09,12500,43200.0,0,0,0,0
+B52,Northgate Cleaning,Cleaning,5,weekly,5380.0,2026-01-09,2500,9100.0,0,0,0,1
+B53,Northgate Landscaping,Landscaping,4,weekly,3780.0,2026-01-09,2000,6900.0,0,0,1,0
+B54,Northgate Design Studio,Design Studio,10,semimonthly,20940.0,2026-01-09,8500,45200.0,1,1,0,0
+B55,Lakeview Plumbing,Plumbing,11,semimonthly,22360.0,2026-01-02,8000,39700.0,0,0,0,0
+B56,Lakeview HVAC,HVAC,9,biweekly,19150.0,2026-01-09,10000,42300.0,1,0,0,0
+B57,Lakeview Electrical,Electrical,5,weekly,5100.0,2026-01-02,3000,8900.0,0,0,0,0
+B58,Lakeview Cleaning,Cleaning,12,semimonthly,26220.0,2026-01-02,14000,45900.0,0,1,1,1
+B59,Lakeview Landscaping,Landscaping,6,biweekly,13300.0,2026-01-02,8000,26900.0,1,0,0,1
+B60,Lakeview Design Studio,Design Studio,4,biweekly,8770.0,2026-01-02,5000,19200.0,0,0,1,0
+B61,Maple Plumbing,Plumbing,6,biweekly,11790.0,2026-01-02,6000,21400.0,0,0,0,0
+B62,Maple HVAC,HVAC,13,biweekly,28410.0,2026-01-02,12500,59100.0,0,0,1,1
+B63,Maple Electrical,Electrical,9,biweekly,19990.0,2026-01-09,10000,44600.0,1,1,0,0
+B64,Maple Cleaning,Cleaning,4,weekly,4350.0,2026-01-02,2500,10200.0,0,0,1,1
+B65,Maple Landscaping,Landscaping,13,biweekly,29080.0,2026-01-09,12500,50000.0,1,0,0,0
+B66,Maple Design Studio,Design Studio,7,weekly,7710.0,2026-01-09,3500,12200.0,0,1,0,0
+B67,Ironwood Plumbing,Plumbing,12,biweekly,23100.0,2026-01-09,9500,37500.0,1,0,0,0
+B68,Ironwood HVAC,HVAC,11,biweekly,20600.0,2026-01-09,9000,32200.0,0,0,0,1
+B69,Ironwood Electrical,Electrical,5,biweekly,9130.0,2026-01-02,4500,16400.0,0,0,1,0
+B70,Ironwood Cleaning,Cleaning,13,biweekly,26160.0,2026-01-09,13500,42300.0,0,1,0,0
+B71,Ironwood Landscaping,Landscaping,14,biweekly,26680.0,2026-01-09,14500,62500.0,0,0,0,1
+B72,Ironwood Design Studio,Design Studio,5,biweekly,10240.0,2026-01-09,5500,22800.0,0,0,0,0
+B73,Bluestem Plumbing,Plumbing,8,biweekly,14480.0,2026-01-02,8000,29400.0,0,0,0,0
+B74,Bluestem HVAC,HVAC,7,biweekly,15210.0,2026-01-09,7000,25600.0,0,1,1,0
+B75,Bluestem Electrical,Electrical,11,biweekly,21210.0,2026-01-02,11000,46600.0,0,0,0,1
+B76,Bluestem Cleaning,Cleaning,7,semimonthly,16580.0,2026-01-02,6500,30900.0,0,0,1,0
+B77,Bluestem Landscaping,Landscaping,9,biweekly,20310.0,2026-01-02,7000,32200.0,1,0,0,0
+B78,Bluestem Design Studio,Design Studio,9,biweekly,18080.0,2026-01-02,11000,40100.0,0,0,0,0
+B79,Fairview Plumbing,Plumbing,9,biweekly,17870.0,2026-01-09,9500,39200.0,0,0,0,0
+B80,Fairview HVAC,HVAC,13,weekly,12670.0,2026-01-09,4500,18500.0,0,0,0,0
